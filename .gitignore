@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+config/database.php
+uploads/
+storage/
+backups/
+*.log
+*.zip
+.vscode/
+.idea/
