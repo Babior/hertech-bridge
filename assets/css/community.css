@@ -1,0 +1,100 @@
+/*
+ * community.css - Feed, post, moderation styles (owner: Precious)
+ * Uses the shared tokens from app.css (Ronald). Every class starts with .feed-
+ * so nothing clashes with other modules. No external fonts or CDNs.
+ */
+
+/* ---------- Layout: 3 columns desktop (240 / flexible / 260) ---------- */
+.feed-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 260px;
+    gap: calc(var(--space) * 3);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(var(--space) * 2);
+    align-items: start;
+}
+.feed-layout--single {
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
+}
+.feed-main { display: flex; flex-direction: column; gap: calc(var(--space) * 2); min-width: 0; }
+.feed-side { display: flex; flex-direction: column; gap: calc(var(--space) * 2); position: sticky; top: calc(var(--space) * 2); }
+.feed-title { margin: 0; }
+
+/* ---------- Posts ---------- */
+.feed-post-head { display: flex; gap: calc(var(--space) * 1.5); align-items: center; margin-bottom: var(--space); }
+.feed-avatar {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--color-primary); color: #fff; font-weight: 700; font-size: 14px;
+}
+.feed-avatar--large { width: 64px; height: 64px; font-size: 20px; }
+.feed-meta { color: var(--color-muted); font-size: 14px; }
+.feed-body { white-space: normal; overflow-wrap: anywhere; color: var(--color-ink); }
+.feed-image { display: block; max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--color-border); margin: var(--space) 0; }
+.feed-image--thumb { max-width: 320px; }
+.feed-actions { display: flex; flex-wrap: wrap; gap: var(--space); align-items: center; margin-top: var(--space); }
+.feed-actions form { margin: 0; }
+.feed-owner-tools { display: flex; flex-wrap: wrap; gap: var(--space); align-items: flex-start; margin-top: calc(var(--space) * 2); }
+.feed-danger { color: var(--color-danger); border-color: var(--color-danger); }
+
+/* ---------- Composer ---------- */
+.feed-composer h2, .feed-comments h2, .feed-review-list h2 { font-size: 18px; margin-top: 0; }
+.feed-composer textarea, .feed-comments textarea, .feed-edit textarea, .feed-report textarea { width: 100%; box-sizing: border-box; }
+.feed-composer-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
+
+/* ---------- Status badges ---------- */
+.feed-badge--pending   { background: #FEF0C7; color: #7A2E0E; }
+.feed-badge--published { background: #D1FADF; color: #054F31; }
+.feed-badge--rejected  { background: #F2F4F7; color: var(--color-ink); }
+.feed-badge--removed   { background: #FEE4E2; color: var(--color-danger); }
+
+/* ---------- Report / edit disclosures ---------- */
+.feed-report, .feed-edit { margin-top: var(--space); }
+.feed-report summary, .feed-edit summary {
+    cursor: pointer; color: var(--color-muted); font-size: 14px;
+    min-height: 44px; display: inline-flex; align-items: center;
+}
+.feed-report summary:focus-visible, .feed-edit summary:focus-visible {
+    outline: 3px solid var(--color-primary); outline-offset: 2px;
+}
+
+/* ---------- Comments ---------- */
+.feed-comment-list { list-style: none; padding: 0; margin: calc(var(--space) * 2) 0 0; }
+.feed-comment { border-top: 1px solid var(--color-border); padding: calc(var(--space) * 1.5) 0; }
+.feed-comment p { margin: calc(var(--space) / 2) 0; overflow-wrap: anywhere; }
+
+/* ---------- Sidebars ---------- */
+.feed-profile { text-align: center; }
+.feed-profile-name { font-size: 18px; margin: var(--space) 0 0; }
+.feed-opps-list { list-style: none; padding: 0; margin: 0 0 var(--space); }
+.feed-opps-list li { padding: var(--space) 0; border-bottom: 1px solid var(--color-border); }
+.feed-impact h2, .feed-opps h2 { font-size: 18px; margin-top: 0; }
+.feed-review-list ul { list-style: none; padding: 0; margin: 0; }
+.feed-review-list li { padding: calc(var(--space) / 2) 0; }
+.feed-empty { text-align: center; color: var(--color-muted); }
+.feed-preview-note { border-left: 4px solid var(--color-accent); }
+
+/* ---------- Moderation ---------- */
+.feed-mod-item { border-top: 1px solid var(--color-border); padding: calc(var(--space) * 2) 0; }
+.feed-table-wrap { overflow-x: auto; }
+.feed-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.feed-table th, .feed-table td { text-align: left; vertical-align: top; padding: var(--space); border-bottom: 1px solid var(--color-border); }
+.feed-table .feed-actions { flex-direction: column; align-items: stretch; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .feed-layout { grid-template-columns: minmax(0, 1fr); }
+    .feed-side { position: static; }
+    .feed-side--left { order: 1; }
+    .feed-main { order: 2; }
+    .feed-side--right { order: 3; }
+}
+@media (max-width: 640px) {
+    .feed-layout { padding: var(--space); }
+    .feed-side--left { display: none; }          /* profile is in the bottom nav on mobile */
+    .feed-composer-row { grid-template-columns: 1fr; }
+    .feed-actions .btn, .feed-composer .btn { width: 100%; }
+    .feed-image--thumb { max-width: 100%; }
+}
