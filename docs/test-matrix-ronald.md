@@ -2,7 +2,7 @@
 
 Jamal consolidates this into `docs/test-matrix.md`. Only things that were really run are marked PASS.
 
-**Environment used:** PHP 8.5.12 built-in server, MariaDB 12.2.2 (throwaway local database), a scratch copy of the six identity tables written from the master guide (Jamal's `schema.sql` did not exist yet), seed users 1 to 7 and organizations 1 to 2 as in the master guide, a made-up demo password.
+**Environment used:** PHP 8.5.12 built-in server, MariaDB 12.2.2 (throwaway local database), seed users 1 to 7 and organizations 1 to 2 as in the master guide, a made-up demo password. First runs (6 and 8 December) used a scratch copy of the six identity tables written from the master guide. The 9 December runs used Jamal's real 14-table `database/schema.sql` from `feature/impact-admin` (see "Runs on 9 December").
 **Not the environment of the final site:** not XAMPP/Apache, not PHP 8.1, not MySQL 8, not the school server.
 
 ## Result summary
@@ -15,7 +15,7 @@ Jamal consolidates this into `docs/test-matrix.md`. Only things that were really
 | T13 | SQL injection, XSS, CSRF, guessed IDs, role bypass | PASS for the identity module only | Scripted. Other modules NOT RUN |
 | T14 | Desktop and mobile, keyboard, empty lists, deployed config | PARTLY RUN | See below |
 
-208 scripted checks were run in total (HTTP requests, database state and the shared helper functions called from the command line): 208 passed, 0 failed, and the server log had no PHP warnings or notices.
+208 scripted checks were run in total (HTTP requests, database state and the shared helper functions called from the command line): 208 passed, 0 failed, and the server log had no PHP warnings or notices. The same 208 checks were run again on 9 December on Jamal's real schema and also passed (208 passed, 0 failed).
 
 ## Evidence by area
 
@@ -37,16 +37,33 @@ Jamal consolidates this into `docs/test-matrix.md`. Only things that were really
 
 **T14 partly run.** Looked at the home, login, network and profile pages in a browser in dark and light mode, at about 800 px and at 375 px wide. At 375 px there is no sideways scroll, the bottom navigation (Home, Discover, Network, Activity, Profile) shows, the top menu is hidden, and every button and select is 44 px high.
 
+## Runs on 9 December: real schema and the other branches
+
+These were run in a scratch folder on my computer, not in the merged repository. The folder held my branch (`feature/identity-network`), Jamal's `database/seed.php`, `includes/impact.php` and `database/schema.sql` (`feature/impact-admin`) and Precious's files (`feature/community`).
+
+**Jamal's schema.** All 14 tables were imported into a fresh database. The columns, types and defaults of the six tables my module uses (`users`, `organizations`, `follows`, `organization_follows`, `blocks`, `audit_logs`) are identical to the copy used before. Only the name of the unique index on `users.email` differs, and my code does not depend on the name. The full set of 208 scripted checks was then run on this database (my own test users, because the checks expect those names): 208 passed, 0 failed.
+
+**Jamal's seed script.** `database/seed.php` ran with my `includes/bootstrap.php` and created 7 users, 2 organizations, 3 opportunities, 2 applications, 3 posts, 2 survey rounds and 10 responses. Exit code 0.
+
+**Function names.** The function names in `includes/` were compared across the three branches: no function is declared twice. All PHP files pass `php -l`.
+
+**Login to feed.** Logging in as a seeded demo volunteer redirects to Precious's `feed.php`, which loads (200) and shows the seeded posts. `network.php`, `profile.php`, `profile.php?id=6` and `index.php` give 200. The youth profile gives 404 for an adult and `moderation.php` gives 403 for a normal member. The server log had no PHP warnings, notices or errors.
+
+**Block and Precious's feed (one case).** Demo Volunteer One blocked Demo Organizer. The row was saved, the organizer's post disappeared from the feed, and the organizer's profile gave 404. After unblocking, the post was back.
+
+**Profile impact box.** Jamal's `includes/impact.php` is empty on his branch, so the profile page shows "Volunteer impact is not available yet". That message is correct for now. The real numbers were not checked.
+
 ## NOT RUN (do not claim these)
 
 - Keyboard-only walkthrough and a screen reader check.
 - XAMPP/Apache, including whether `config/.htaccess` and `includes/.htaccess` really deny direct requests. The PHP built-in server ignores `.htaccess`.
 - PHP 8.1 and MySQL 8 (only PHP 8.5 and MariaDB were used).
 - The school server (cookie `Secure` flag behind HTTPS, error settings, `config` and `includes` denied).
-- The real `schema.sql` and `seed.php` from Jamal.
 - A real race between two registrations with the same email. The catch for the database duplicate-key error (code 1062) is written and the code was confirmed on MariaDB, but it was not triggered through the page.
-- Pairing checks with Precious (hidden posts, comments and counts) and Francis (discovery): their modules do not exist yet.
-- `get_user_impact()` and `get_platform_impact()` from Jamal: until they exist the profile and home pages show a "not available yet" message. That message was checked, the real numbers were not.
+- Pairing checks with Precious beyond the one case above: the blocked person looking at the blocker's posts, comments and like counts, hidden or pending posts, the youth feed, reports.
+- Pairing checks with Francis (discovery and opportunities): no branch from Francis was looked at.
+- Any of the 9 December runs in the merged repository. They were run in a scratch folder that combined three branches.
+- `get_user_impact()` and `get_platform_impact()` from Jamal: his `includes/impact.php` is still empty, so the profile and home pages show a "not available yet" message. That message was checked, the real numbers were not.
 - T13 and T14 for the other three modules.
 
 ## Things to tell the team
