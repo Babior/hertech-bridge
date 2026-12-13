@@ -17,7 +17,7 @@
 <footer class="site-footer">
     <div class="footer-inner">
         <span>HerTech Bridge: connect with purpose. A student demonstration project.</span>
-        <span><a href="<?php echo e(url('policies.php')); ?>">Policies</a></span>
+        <span><a href="<?php echo e(url('survey.php')); ?>">Anonymous survey</a> &middot; <a href="<?php echo e(url('policies.php')); ?>">Policies</a></span>
     </div>
 </footer>
 </body>

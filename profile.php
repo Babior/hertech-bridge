@@ -118,4 +118,30 @@ require __DIR__ . '/includes/header.php';
 </section>
 <?php endif; ?>
 
+<?php if (!$is_own_profile) : ?>
+<details class="card report-member">
+    <summary>Report this member</summary>
+    <form method="post" action="<?php echo e(url('actions/community/report.php')); ?>">
+        <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+        <input type="hidden" name="target_type" value="user">
+        <input type="hidden" name="target_id" value="<?php echo e((string) (int) $profile['id']); ?>">
+        <div class="form-group">
+            <label for="report-reason">Reason</label>
+            <select id="report-reason" name="reason" required>
+                <option value="harassment">Harassment</option>
+                <option value="unsafe_contact">Unsafe contact</option>
+                <option value="privacy">Privacy</option>
+                <option value="spam">Spam</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="report-details">Details (optional)</label>
+            <textarea id="report-details" name="details" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="btn btn-secondary">Send report</button>
+    </form>
+</details>
+<?php endif; ?>
+
 <?php require __DIR__ . '/includes/footer.php'; ?>

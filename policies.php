@@ -20,6 +20,7 @@ require __DIR__ . '/includes/header.php';
         <li>Only logged-in adult members can see member profiles. There is no public member directory.</li>
         <li>Please do not share a precise home address. Use a city or region for your location.</li>
         <li>We do not send email in this demo, so there is no email verification or password recovery yet.</li>
+        <li>Surveys are anonymous. We save the five answers and the time, never a name, email or device with them.</li>
     </ul>
 </section>
 

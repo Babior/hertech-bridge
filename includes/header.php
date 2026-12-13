@@ -18,6 +18,7 @@ $header_staff_links = [];
 if ($header_user === null) {
     $header_links = [
         ['home', 'Home', 'index.php'],
+        ['survey', 'Survey', 'survey.php'],
         ['policies', 'Policies', 'policies.php'],
         ['login', 'Log in', 'login.php'],
         ['register', 'Register', 'register.php'],
@@ -62,6 +63,7 @@ $header_module_js = ['community.js', 'opportunities.js', 'impact.js'];
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo e($header_title); ?> | HerTech Bridge</title>
+    <link rel="icon" type="image/svg+xml" href="<?php echo e(url('assets/img/favicon.svg')); ?>">
     <link rel="stylesheet" href="<?php echo e(url('assets/css/app.css')); ?>">
 <?php foreach ($header_module_css as $header_file) : ?>
 <?php if (is_file($header_root . '/assets/css/' . $header_file)) : ?>
@@ -131,7 +133,7 @@ $header_module_js = ['community.js', 'opportunities.js', 'impact.js'];
         <span class="staff-label">Staff</span>
         <ul>
 <?php foreach ($header_staff_links as $header_link) : ?>
-            <li><a href="<?php echo e(url($header_link[2])); ?>"<?php echo $header_script === $header_link[2] || ($header_link[2] === 'admin.php' && $header_active === 'admin') ? ' aria-current="page"' : ''; ?>><?php echo e($header_link[1]); ?></a></li>
+            <li><a href="<?php echo e(url($header_link[2])); ?>"<?php echo $header_script === $header_link[2] ? ' aria-current="page"' : ''; ?>><?php echo e($header_link[1]); ?></a></li>
 <?php endforeach; ?>
         </ul>
     </div>
