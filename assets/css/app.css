@@ -405,7 +405,10 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 640px) {
     body.has-bottom-nav { padding-bottom: 76px; }
 
-    .main-nav { display: none; }
+    /* Signed-in adults use the bottom bar. Visitors and youth accounts have no
+       bottom bar, so they keep the top menu on its own row. */
+    body.has-bottom-nav .main-nav { display: none; }
+    .main-nav { width: 100%; }
     .container { padding: calc(var(--space) * 1.5); }
     .hero h1 { font-size: 1.75rem; }
     h1 { font-size: 1.625rem; }
