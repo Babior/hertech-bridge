@@ -93,7 +93,8 @@
     .opp-card { grid-template-columns: 14px 48px minmax(0, 1fr); gap: calc(var(--space) * 1.5); }
     .opp-date-day { font-size: 2.25rem; }
     .opp-card h3 { font-size: 1.3125rem; }
-    .opp-mine { margin-left: 0; }
+    .opp-mine { flex-wrap: wrap; gap: 4px var(--space); margin-left: 0; }
+    .opp-mine .badge { white-space: normal; }
     .opp-hero-body h1 { font-size: 2.125rem; }
     .opp-hero-art { height: 84px; }
     .org-cover { height: 96px; }

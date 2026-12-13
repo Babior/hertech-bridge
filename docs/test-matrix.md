@@ -6,7 +6,9 @@ Run on 13 December 2026, macOS, PHP 8.5.12, MariaDB 12.2.2, PHP built-in server.
 - A link crawl (script kept outside the repository) as a visitor and as seven test accounts: 528 pages and files, no broken links, PHP errors, repeated ids, unlabelled fields, unnamed buttons or images without alt text
 - Text colours checked for contrast in light and dark mode: none below 4.5:1
 - Screens looked at in a browser on a desktop width: home, sign in, join, about, policies, error page, feed, post, discover, activity, organisations, organisation, profile, edit profile, network, search, my activity, volunteer record, impact, survey, the organiser's forms, moderation, admin, audit log and the youth view
-- At phone width (375px): home, feed, discover, activity and organisation. In dark mode: feed and discover
+- A layout check (script kept outside the repository) as a visitor, volunteer, organiser, youth account and super admin: at 375, 768, 1024 and 1440px wide, no page scrolled sideways or had content spilling out of its box, and no button, text field or filter was under 44px tall
+- The same accounts at 320 and 375px, in all four fonts with large text: no page scrolled sideways
+- Looked at by eye at phone width: home, feed, discover, activity, organisation, admin and moderation. At tablet width: feed. In dark mode: feed, discover, activity, admin, moderation and the organisation form
 - Older identity checks (Ronald's, kept outside the repository) passed 207 with 1 expected failure on the earlier look. They read the old page markup and were not run again after the redesign. Form targets and field names are the same as in the version before it, apart from a new search box in the header
 
 | ID | Scenario (master guide, section 18) | Result | Not covered |

@@ -41,9 +41,9 @@
 .impact-bar-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px var(--space); margin-bottom: calc(var(--space) * 2.5); }
 .impact-bar-row > strong { font-family: var(--font-display); font-stretch: condensed; font-size: 1.5rem; }
 .impact-bar-row > .meter { grid-column: 1 / -1; height: 22px; }
-.impact-change { display: flex; align-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 2); margin-bottom: calc(var(--space) * 1.5); background: var(--color-gold); color: var(--color-on-gold); }
+.impact-change { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 2); margin-bottom: calc(var(--space) * 1.5); background: var(--color-gold); color: var(--color-on-gold); }
 .impact-change strong { font-family: var(--font-display); font-stretch: condensed; font-size: 3.5rem; font-weight: 800; line-height: 1; white-space: nowrap; }
-.impact-change p { margin: 0; font-weight: 700; }
+.impact-change p { flex: 1 1 8rem; margin: 0; font-weight: 700; }
 
 /* ---------- Tables (admin and audit) ---------- */
 .impact-table-wrap { overflow-x: auto; }

@@ -81,7 +81,7 @@ require __DIR__ . '/includes/header.php';
                             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                             <input type="hidden" name="post_id" value="<?= e((string) $pid) ?>">
                             <input type="hidden" name="decision" value="<?= e($decision) ?>">
-                            <button type="submit" class="btn <?= $decision === 'approve' ? 'btn-primary' : 'btn-secondary' ?>"><?= e($label) ?> post <?= e((string) $pid) ?></button>
+                            <button type="submit" class="btn <?= $decision === 'approve' ? 'btn-primary' : 'btn-secondary' ?>"><?= e($label) ?><span class="visually-hidden"> post <?= e((string) $pid) ?></span></button>
                         </form>
                     <?php endforeach; ?>
                 </div>

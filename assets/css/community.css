@@ -21,6 +21,7 @@
 .feed-profile-name { font-size: 1.625rem; margin: var(--space) 0 2px; text-transform: uppercase; }
 .feed-profile-name a { color: var(--color-ink); text-decoration: none; }
 .feed-meta { color: var(--color-muted); font-size: 0.8125rem; }
+.feed-mod-item .feed-meta { white-space: nowrap; }
 .feed-figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: calc(var(--space) * 2) 0; padding: calc(var(--space) * 1.5) 0; border-top: 3px solid var(--color-ink); border-bottom: 1px solid var(--color-border); }
 .feed-figures div { min-width: 0; }
 .feed-figures strong { display: block; font-family: var(--font-display); font-stretch: condensed; font-size: 2rem; font-weight: 800; line-height: 1; }
@@ -29,7 +30,7 @@
 .feed-goal .meter { margin-bottom: 6px; }
 .feed-links { list-style: none; margin: calc(var(--space) * 1.5) 0 0; padding: 0; }
 .feed-links li { border-bottom: 1px solid var(--color-border); }
-.feed-links a { display: flex; align-items: center; min-height: 40px; font-family: var(--font-display); font-stretch: condensed; font-weight: 700; font-size: 1.0625rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--color-ink); }
+.feed-links a { display: flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-stretch: condensed; font-weight: 700; font-size: 1.0625rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--color-ink); }
 .feed-links a:hover { background: var(--color-gold); color: var(--color-on-gold); }
 .feed-links .icon { display: none; }
 
@@ -39,9 +40,9 @@
 .feed-composer-top { display: flex; gap: calc(var(--space) * 1.5); }
 .feed-composer-top textarea { flex: 1; min-width: 0; width: 100%; min-height: 52px; background: var(--color-surface-2); border-color: transparent; font-size: 1.0625rem; }
 .feed-composer-options { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); margin-top: calc(var(--space) * 1.5); padding-left: 56px; }
-.feed-composer-options select { flex: 1 1 130px; min-width: 0; max-width: 230px; min-height: 38px; font-size: 0.875rem; padding-top: 4px; padding-bottom: 4px; }
+.feed-composer-options select { flex: 1 1 130px; min-width: 0; max-width: 230px; min-height: 44px; font-size: 0.875rem; padding-top: 4px; padding-bottom: 4px; }
 .feed-composer-options .btn { margin-left: auto; }
-.feed-file { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 calc(var(--space) * 1.5); border: 2px solid var(--color-ink); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.feed-file { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 calc(var(--space) * 1.5); border: 2px solid var(--color-ink); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
 .feed-file:hover { background: var(--color-surface-2); }
 .feed-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .feed-file:focus-within { outline: 3px solid var(--color-accent); outline-offset: 2px; }
@@ -72,7 +73,7 @@
 /* ---------- Report and edit disclosures ---------- */
 .feed-report summary, .feed-edit summary {
     cursor: pointer; list-style: none; color: var(--color-muted); font-size: 0.8125rem; font-weight: 600;
-    min-height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--space);
+    min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--space);
 }
 .feed-report summary::-webkit-details-marker, .feed-edit summary::-webkit-details-marker { display: none; }
 .feed-report summary:hover, .feed-edit summary:hover { background: var(--color-surface-2); color: var(--color-ink); }
