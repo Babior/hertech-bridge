@@ -30,14 +30,15 @@ Built with plain PHP, MySQL or MariaDB (PDO), HTML, CSS and vanilla JavaScript. 
 
 ## The look
 
-The design comes from Ghana's strip-woven cloth, where many narrow strips are sewn into one piece.
+The design is kept quiet: warm white, dark ink, one green for actions, thin lines and room to breathe.
 
-- Colours: gold, green, red, indigo and warm black on white. Dark mode uses the same names with new values.
-- Every activity has its own woven strip, coloured by its category. PHP draws the patterns as SVG, so there are no picture files to load.
-- The logo is an H whose crossbar is a bridge, woven in front of one post and behind the other. Copies for slides are in `docs/brand/`.
+- One idea, used sparingly: a woven bridge. The logo is an H whose crossbar is a bridge, and the drawing on the home and sign-in pages has a woven deck, after Ghana's strip-woven cloth.
+- Each kind of activity has a small colour mark, so it can be spotted at a glance.
+- The dark mode button is in the header. Font and text size are in the menu beside it. Dark mode uses the same colour names with new values.
+- Copies of the logo for slides are in `docs/brand/`.
 
 The master guide (section 16) suggested purple `#6941C6` and teal `#0D9488`. This branch does not use them.
-To go back, change the `--color-primary` and `--color-accent` values in `assets/css/app.css`. The woven patterns and the logo have their own colours.
+To go back, change the `--color-primary` and `--color-accent` values in `assets/css/app.css`. The logo has its own colours.
 
 ## Run it on your computer
 

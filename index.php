@@ -96,7 +96,7 @@ require __DIR__ . '/includes/header.php';
     <div class="way-grid">
 <?php foreach ($ways as $category => $text) : ?>
         <article class="way">
-            <div class="way-art"><?php echo category_art($category); ?></div>
+            <div class="way-art"><?php echo category_rule($category); ?></div>
             <h3><?php echo e(OPP_CATEGORIES[$category]); ?></h3>
             <p><?php echo e($text); ?></p>
         </article>

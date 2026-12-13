@@ -45,6 +45,8 @@ function icon_path(string $name): string
         'cap'        => '<path d="M3 9.5 12 5l9 4.5-9 4.5zM7 12v4.5c1.5 1.3 3.200 2 5 2s3.500-.7 5-2V12M21 9.500V15"/>',
         'x'          => '<path d="M6 6l12 12M18 6 6 18"/>',
         'chevron'    => '<path d="m7 10 5 5 5-5"/>',
+        'moon'       => '<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/>',
+        'sun'        => '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>',
     ];
     return $paths[$name] ?? $paths['sparkles'];
 }
@@ -140,127 +142,39 @@ function hours_milestone(int $minutes): array
     return [(int) (ceil(($hours + 1) / 500) * 500), 99];
 }
 
-// ---------- Woven patterns ----------
-// Strip-woven cloth alternates squares of upright threads with squares of level patterns.
-// The same number always gives the same cloth, so every activity keeps its own.
+// ---------- Small colour marks and the bridge drawing ----------
 
-function weave_picker(int $seed): Closure
-{
-    $state = crc32('weave-' . $seed);
-    return function (int $count) use (&$state): int {
-        $state = ($state * 1103515245 + 12345) % 2147483648;
-        return intdiv($state, 65536) % $count;
-    };
-}
-
-// One square of cloth. Kinds: 0 upright threads, 1 level bars, 2 checks, 3 steps, 4 diamond.
-// The colours are the class names used in app.css (cat, gold, green, red, indigo, ink, paper).
-function weave_cell(int $x, int $y, int $size, int $kind, string $base, string $second, string $third): string
-{
-    $box = function (float $left, float $top, float $wide, float $high, string $colour) use ($x, $y, $size): string {
-        $width = round($wide * $size, 1);
-        return '<path class="w-' . $colour . '" d="M' . ($x + round($left * $size, 1)) . ' ' . ($y + round($top * $size, 1))
-            . 'h' . $width . 'v' . round($high * $size, 1) . 'h-' . $width . 'z"/>';
-    };
-    $svg = $box(0, 0, 1, 1, $base);
-    if ($kind === 0) {
-        foreach ([0.1, 0.28, 0.64, 0.82] as $left) {
-            $svg .= $box($left, 0, 0.08, 1, $second);
-        }
-        $svg .= $box(0.46, 0, 0.08, 1, $third);
-    } elseif ($kind === 1) {
-        $svg .= $box(0, 0.12, 1, 0.14, $second) . $box(0, 0.43, 1, 0.14, $third) . $box(0, 0.74, 1, 0.14, $second);
-    } elseif ($kind === 2) {
-        for ($row = 0; $row < 4; $row++) {
-            for ($col = $row % 2; $col < 4; $col += 2) {
-                $svg .= $box($col / 4, $row / 4, 0.25, 0.25, $second);
-            }
-        }
-    } elseif ($kind === 3) {
-        foreach ([0.25, 0.5, 0.75, 1.0] as $row => $wide) {
-            $svg .= $box((1 - $wide) / 2, $row * 0.25, $wide, 0.25, $second);
-        }
-    } else {
-        $svg .= $box(0.375, 0.08, 0.25, 0.21, $second) . $box(0.125, 0.29, 0.75, 0.42, $second)
-            . $box(0.375, 0.71, 0.25, 0.21, $second) . $box(0.375, 0.375, 0.25, 0.25, $third);
-    }
-    return $svg;
-}
-
-function weave_key(string $category): string
+// The class that carries the colour for one kind of activity
+function category_key(string $category): string
 {
     return in_array($category, ['stem', 'education', 'mentorship', 'community', 'other'], true) ? $category : 'other';
 }
 
-// The narrow strip down the side of one activity
-function weave_strip(string $category, int $seed): string
+// The thin bar beside one activity, so its kind can be spotted at a glance
+function category_bar(string $category): string
 {
-    $pick = weave_picker($seed);
-    $accent = ['gold', 'paper', 'gold', 'ink'][$pick(4)];
-    $other = $accent === 'gold' ? 'ink' : 'gold';
-    $kinds = [1 + $pick(4), 1 + $pick(4)];
-    $svg = '<svg class="weave art-' . weave_key($category) . '" viewBox="0 0 24 240" preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false">';
-    for ($row = 0; $row < 10; $row++) {
-        $svg .= $row % 2 === 0
-            ? weave_cell(0, $row * 24, 24, 0, 'cat', $accent, $other)
-            : weave_cell(0, $row * 24, 24, $kinds[intdiv($row, 2) % 2], $accent, 'cat', $other);
-    }
-    return $svg . '</svg>';
+    return '<span class="cat-bar art-' . category_key($category) . '" aria-hidden="true"></span>';
 }
 
-// A wide band of cloth for one kind of activity
-function category_art(string $category, int $seed = 0): string
+// The same colour as a short line above a heading
+function category_rule(string $category): string
 {
-    $pick = weave_picker($seed + crc32($category));
-    $svg = '<svg class="art art-' . weave_key($category) . '" viewBox="0 0 960 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
-    for ($col = 0; $col < 16; $col++) {
-        $kind = 1 + $pick(4);
-        for ($row = 0; $row < 2; $row++) {
-            $svg .= ($row + $col) % 2 === 0
-                ? weave_cell($col * 60, $row * 60, 60, 0, 'cat', 'gold', 'ink')
-                : weave_cell($col * 60, $row * 60, 60, $kind, $col % 4 < 2 ? 'gold' : 'paper', 'cat', 'ink');
-        }
-    }
-    return $svg . '</svg>';
+    return '<span class="cat-rule art-' . category_key($category) . '" aria-hidden="true"></span>';
 }
 
-// The banner behind an organisation or a profile
-function cover_art(int $seed): string
-{
-    $pick = weave_picker($seed);
-    $strips = [['green', 'gold', 'ink'], ['gold', 'red', 'ink'], ['red', 'gold', 'ink'], ['indigo', 'gold', 'paper'], ['ink', 'gold', 'green']];
-    $shift = $pick(count($strips));
-    $svg = '<svg class="cover-art" viewBox="0 0 960 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
-    for ($col = 0; $col < 20; $col++) {
-        [$main, $second, $third] = $strips[($col + $shift) % count($strips)];
-        $kind = 1 + $pick(4);
-        for ($row = 0; $row < 2; $row++) {
-            $svg .= ($row + $col) % 2 === 0
-                ? weave_cell($col * 48, $row * 48, 48, 0, $main, $second, $third)
-                : weave_cell($col * 48, $row * 48, 48, $kind, $second, $main, $third);
-        }
-    }
-    return $svg . '</svg>';
-}
-
-// The large cloth on the home and sign in pages, with a bridge woven across its strips
+// The drawing on the home and sign-in pages: an arched bridge with a woven deck
 function bridge_art(): string
 {
-    $strips = [['green', 'gold', 'ink'], ['gold', 'red', 'ink'], ['ink', 'gold', 'paper'], ['red', 'gold', 'ink'], ['gold', 'green', 'ink'], ['indigo', 'gold', 'paper']];
-    $svg = '<svg class="cloth" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Strips of woven cloth with a bridge woven across them">';
-    foreach ($strips as $col => [$main, $second, $third]) {
-        $svg .= '<g class="strip">';
-        for ($row = 0; $row < 6; $row++) {
-            $svg .= ($row + $col) % 2 === 0
-                ? weave_cell($col * 80, $row * 80, 80, 0, $main, $second, $third)
-                : weave_cell($col * 80, $row * 80, 80, 1 + ($row * 3 + $col) % 4, $second, $main, $third);
-        }
-        $svg .= '<path class="seam" d="M' . ($col * 80) . ' 0v480"/></g>';
+    $svg = '<svg class="cloth" viewBox="0 0 480 360" role="img" aria-label="A drawing of an arched bridge with a woven deck">'
+        . '<rect class="art-ground" width="480" height="360" rx="16"/>'
+        . '<g transform="translate(0 -46)">'
+        . '<path class="art-water" d="M40 300h96M184 300h112M344 300h96M96 320h120M264 320h120"/>'
+        . '<path class="art-hanger" d="M120 188V224M168 154V224M216 138V224M264 138V224M312 154V224M360 188V224"/>'
+        . '<path class="art-arch" d="M64 282C130 88 350 88 416 282"/>';
+    // The deck is one woven strip: short threads of gold, green and red
+    $threads = ['gold', 'green', 'gold', 'red'];
+    for ($i = 0; $i < 16; $i++) {
+        $svg .= '<rect class="art-' . $threads[$i % 4] . '" x="' . (40 + $i * 25) . '" y="224" width="22" height="14" rx="2"/>';
     }
-    // Five hangers, a stepped arch and the deck
-    return $svg . '<g class="span">'
-        . '<path class="bridge" d="M134 264h8v80h-8zM202 200h8v144h-8zM236 200h8v144h-8zM270 200h8v144h-8zM338 264h8v80h-8z"/>'
-        . '<path class="bridge" d="M-6 312H80V232H160V168H320V232H400V312H486V344H368V264H288V200H192V264H112V344H-6z"/>'
-        . '<path class="bridge" d="M-6 344H486V372H-6z"/>'
-        . '</g></svg>';
+    return $svg . '</g></svg>';
 }

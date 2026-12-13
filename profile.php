@@ -64,7 +64,6 @@ require __DIR__ . '/includes/header.php';
 </section>
 <?php else : ?>
 <section class="card profile-card">
-    <div class="org-cover"><?php echo cover_art((int) $profile['id']); ?></div>
     <div class="org-head">
         <?php echo avatar($profile['full_name'], 'avatar-xl'); ?>
         <div class="org-head-text">

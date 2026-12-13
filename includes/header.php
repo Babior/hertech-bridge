@@ -107,11 +107,11 @@ $header_module_js = ['community.js', 'opportunities.js', 'impact.js'];
 <?php if ($header_adult) : ?>
             <a class="btn btn-ghost btn-sm header-search-link" href="<?php echo e(url('search.php')); ?>" aria-label="Search"><?php echo icon('search'); ?></a>
 <?php endif; ?>
+            <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><?php echo icon('moon', 'icon icon-moon'); ?><?php echo icon('sun', 'icon icon-sun'); ?></button>
             <details class="menu">
-                <summary aria-label="Display settings" title="Display settings"><?php echo icon('sliders'); ?></summary>
+                <summary aria-label="Font and text size" title="Font and text size"><?php echo icon('sliders'); ?></summary>
                 <div class="menu-panel">
                     <div class="theme-controls">
-                        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
                         <label class="field-label" for="font-select">Font</label>
                         <select id="font-select">
                             <option value="default">Default font</option>

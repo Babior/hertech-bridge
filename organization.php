@@ -47,7 +47,6 @@ require __DIR__ . '/includes/header.php';
 <a class="back-link" href="<?php echo e(url('organizations.php')); ?>"><?php echo icon('back', 'icon icon-sm'); ?>Organisations</a>
 
 <section class="card org-header">
-    <div class="org-cover"><?php echo cover_art((int) $organization['id']); ?></div>
     <div class="org-head">
         <?php echo avatar($organization['name'], 'avatar-xl avatar-square'); ?>
         <div class="org-head-text">

@@ -75,7 +75,6 @@ require __DIR__ . '/includes/header.php';
 <?php foreach ($organizations as $organization) : ?>
 <?php $numbers = $figures[(int) $organization['id']] ?? ['followers' => 0, 'upcoming' => 0]; ?>
     <article class="card org-card">
-        <div class="org-card-art"><?php echo cover_art((int) $organization['id']); ?></div>
         <div class="org-card-body">
             <?php echo avatar($organization['name'], 'avatar-square'); ?>
             <h2 class="opp-org-name"><a href="<?php echo e(url('organization.php?id=' . (int) $organization['id'])); ?>"><?php echo e($organization['name']); ?></a><?php echo verified_mark(); ?></h2>

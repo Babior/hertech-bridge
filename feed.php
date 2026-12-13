@@ -151,7 +151,6 @@ function feed_report_form(int $post_id): void
     <!-- Left: profile summary -->
     <aside class="feed-side feed-side--left" aria-label="Your profile">
         <div class="card feed-profile">
-            <div class="feed-profile-cover"><?= cover_art($viewer_id) ?></div>
             <div class="feed-profile-body">
                 <?= avatar($viewer['full_name'], 'avatar-lg') ?>
                 <h2 class="feed-profile-name"><a href="<?= e(url('profile.php')) ?>"><?= e($viewer['full_name']) ?></a></h2>

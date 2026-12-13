@@ -29,7 +29,7 @@ $footer_columns['Trust and safety'] = [
 <nav class="bottom-nav" aria-label="Mobile">
     <ul>
 <?php foreach ($header_bottom_links as [$footer_key, $footer_label, $footer_page, $footer_icon]) : ?>
-        <li><a href="<?php echo e(url($footer_page)); ?>"<?php echo ($header_active !== '' ? $header_active === $footer_key : $header_script === $footer_page) ? ' aria-current="page"' : ''; ?>><?php echo icon($footer_icon); ?><?php echo e($footer_label); ?></a></li>
+        <li><a href="<?php echo e(url($footer_page)); ?>"<?php echo ($header_active !== '' ? $header_active === $footer_key : $header_script === $footer_page) ? ' aria-current="page"' : ''; ?>><?php echo icon($footer_icon); ?><span><?php echo e($footer_label); ?></span></a></li>
 <?php endforeach; ?>
     </ul>
 </nav>

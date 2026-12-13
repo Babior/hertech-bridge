@@ -298,7 +298,7 @@ function opp_print_card(array $opportunity, ?string $my_status = null, bool $sho
     $left = opp_spots_left($opportunity);
     ?>
     <article class="opp-card">
-        <div class="opp-card-art"><?php echo weave_strip($opportunity['category'], (int) $opportunity['id']); ?></div>
+        <div class="opp-card-art"><?php echo category_bar($opportunity['category']); ?></div>
         <p class="opp-date" aria-hidden="true">
             <span class="opp-date-day"><?php echo e($day); ?></span>
             <span class="opp-date-month"><?php echo e($month); ?></span>

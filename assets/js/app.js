@@ -75,6 +75,7 @@ function setupThemeControls() {
         const showPressed = function () {
             const isDark = document.documentElement.getAttribute("data-theme") === "dark";
             toggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+            toggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
         };
 
         showPressed();

@@ -49,7 +49,7 @@ require __DIR__ . '/includes/header.php';
             <h2 id="colour-heading">Our mark, our colours, our goals</h2>
             <div class="about-mark"><?php echo brand_mark(); ?></div>
             <p class="small-text">The mark is an arch woven through two posts. It reads as an H and as a bridge.</p>
-            <p class="small-text">The colours and patterns come from Ghana's strip-woven cloth, where many narrow strips are sewn into one piece.</p>
+            <p class="small-text">Gold, green and red, and the woven deck of the bridge in our drawing, nod to Ghana's strip-woven cloth, where many narrow strips are sewn into one piece.</p>
             <p class="small-text">We support Sustainable Development Goals 5 (gender equality) and 17 (partnerships for the goals).</p>
             <div class="row">
                 <span class="badge badge-accent">Goal 5</span>

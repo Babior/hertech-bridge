@@ -47,7 +47,7 @@ function opportunity_decision_button(int $opportunity_id, string $decision, stri
 <div class="split">
     <div class="stack">
         <article class="card opp-hero">
-            <div class="opp-hero-art"><?php echo category_art($opportunity['category'], (int) $opportunity['id']); ?></div>
+            <div class="opp-hero-art"><?php echo category_rule($opportunity['category']); ?></div>
             <div class="opp-hero-body">
                 <p class="row">
                     <span class="badge badge-quiet"><?php echo e(OPP_CATEGORIES[$opportunity['category']]); ?></span>

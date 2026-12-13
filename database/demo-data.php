@@ -204,72 +204,56 @@ foreach ([[$ama, $spreadsheets, '-44 days'], [$abena, $html, '-19 days'], [$efua
 
 db()->commit();
 
-// ---------- Two pictures for posts: woven patterns drawn here with GD, so there are no photos of people ----------
+// ---------- Two pictures for posts: simple drawings made here with GD, so there are no photos of people ----------
 
-function demo_cloth(array $strips, array $words): ?string
+function demo_picture(string $subject, ?string $key = null): ?string
 {
     if (!extension_loaded('gd') || !is_dir(UPLOAD_DIR) || !is_writable(UPLOAD_DIR)) {
         return null;
     }
-    $image = imagecreatetruecolor(1200, 600);
-    $threads = ['gold' => 'f2b01e', 'green' => '0f7a52', 'red' => 'cf3620', 'indigo' => '24357a', 'ink' => '17130f', 'paper' => 'fffdf5'];
-    $box = function (float $x, float $y, float $w, float $h, string $thread) use ($image, $threads): void {
-        $colour = imagecolorallocate($image, ...sscanf($threads[$thread], '%02x%02x%02x'));
-        imagefilledrectangle($image, (int) $x, (int) $y, (int) ($x + $w) - 1, (int) ($y + $h) - 1, $colour);
-    };
-    $size = 150;
-    for ($col = 0; $col < 8; $col++) {
-        [$main, $second, $third] = $strips[$col % count($strips)];
-        for ($row = 0; $row < 4; $row++) {
-            $x = $col * $size;
-            $y = $row * $size;
-            if (($row + $col) % 2 === 0) {                     // upright threads
-                $box($x, $y, $size, $size, $main);
-                foreach ([0.1, 0.28, 0.64, 0.82] as $left) {
-                    $box($x + $left * $size, $y, 0.08 * $size, $size, $second);
-                }
-                $box($x + 0.46 * $size, $y, 0.08 * $size, $size, $third);
-            } else {                                           // level patterns
-                $box($x, $y, $size, $size, $second);
-                if (($row + $col) % 4 === 1) {
-                    foreach ([0.25, 0.5, 0.75, 1.0] as $step => $wide) {
-                        $box($x + (1 - $wide) / 2 * $size, $y + $step * $size / 4, $wide * $size, $size / 4, $main);
-                    }
-                } else {
-                    foreach ([0.12, 0.43, 0.74] as $i => $top) {
-                        $box($x, $y + $top * $size, $size, 0.14 * $size, $i === 1 ? $third : $main);
-                    }
-                }
+    // Drawn at twice the size and then shrunk, so that the edges come out smooth
+    $large = imagecreatetruecolor(2400, 1200);
+    $colour = fn (string $hex): int => imagecolorallocate($large, ...sscanf($hex, '%02x%02x%02x'));
+    imagefill($large, 0, 0, $colour('ece8df'));
+
+    // A thick line through the points, with round ends and corners
+    $line = function (array $points, int $width, string $hex) use ($large, $colour): void {
+        $paint = $colour($hex);
+        foreach ($points as $i => [$x, $y]) {
+            imagefilledellipse($large, $x, $y, $width, $width, $paint);
+            if ($i === 0) {
+                continue;
             }
+            [$from_x, $from_y] = $points[$i - 1];
+            $angle = atan2($y - $from_y, $x - $from_x);
+            $dx = (int) round(sin($angle) * $width / 2);
+            $dy = (int) round(cos($angle) * $width / 2);
+            imagefilledpolygon($large, [$from_x - $dx, $from_y + $dy, $from_x + $dx, $from_y - $dy, $x + $dx, $y - $dy, $x - $dx, $y + $dy], $paint);
         }
-        $box($col * $size - 3, 0, 6, 600, 'paper');            // the seam between two strips
+    };
+
+    if ($subject === 'code') {                  // the coding club: < / >
+        $line([[880, 370], [640, 600], [880, 830]], 64, '1f5c45');
+        $line([[1300, 330], [1100, 870]], 64, 'd99a1c');
+        $line([[1520, 370], [1760, 600], [1520, 830]], 64, '1f5c45');
+    } else {                                    // the reading corner: books on a shelf
+        $books = [[640, 150, 520, '46548a'], [806, 110, 460, 'b4533f'], [932, 170, 560, '2e7d5b'],
+                  [1118, 100, 420, 'd99a1c'], [1234, 140, 500, '7d4a70'], [1390, 120, 440, '3a362f']];
+        foreach ($books as [$x, $width, $height, $hex]) {
+            imagefilledrectangle($large, $x, 882 - $height, $x + $width, 882, $colour($hex));
+            imagefilledrectangle($large, $x, 882 - $height + 56, $x + $width, 882 - $height + 76, $colour('ece8df'));
+        }
+        imagefilledpolygon($large, [1660, 882, 1759, 847, 1614, 442, 1515, 477], $colour('46548a'));   // one leaning
+        $line([[520, 900], [1880, 900]], 36, '1f1d19');
     }
-    // A motif woven across the middle: a list of [column, row] squares on a 25 by 25 pixel grid
-    foreach ($words as [$x, $y, $w, $h]) {
-        $box($x - 8, $y - 8, $w + 16, $h + 16, 'ink');
-    }
-    foreach ($words as [$x, $y, $w, $h]) {
-        $box($x, $y, $w, $h, 'paper');
-    }
-    $key = bin2hex(random_bytes(16)) . '.png';
+
+    $image = imagecreatetruecolor(1200, 600);
+    imagecopyresampled($image, $large, 0, 0, 0, 0, 1200, 600, 2400, 1200);
+    $key ??= bin2hex(random_bytes(16)) . '.png';
     return imagepng($image, rtrim(UPLOAD_DIR, '/\\') . DIRECTORY_SEPARATOR . $key, 6) ? $key : null;
 }
 
-$pictures = [
-    // Angle brackets and a slash: the Scratch club
-    $p_club => demo_cloth(
-        [['indigo', 'gold', 'paper'], ['green', 'gold', 'ink'], ['red', 'gold', 'ink'], ['gold', 'indigo', 'ink']],
-        [[325, 275, 50, 50], [375, 225, 50, 50], [425, 175, 50, 50], [375, 325, 50, 50], [425, 375, 50, 50],
-         [625, 175, 50, 75], [600, 250, 50, 100], [575, 350, 50, 75],
-         [725, 175, 50, 50], [775, 225, 50, 50], [825, 275, 50, 50], [775, 325, 50, 50], [725, 375, 50, 50]]
-    ),
-    // Books on a shelf: the reading corner
-    $p_books => demo_cloth(
-        [['red', 'gold', 'ink'], ['green', 'gold', 'ink'], ['ink', 'gold', 'paper'], ['gold', 'green', 'ink']],
-        [[350, 200, 75, 225], [450, 150, 50, 275], [525, 225, 100, 200], [650, 175, 50, 250], [725, 250, 75, 175], [300, 450, 600, 50]]
-    ),
-];
-foreach ($pictures as $post_id => $key) {
+foreach ([$p_club => demo_picture('code'), $p_books => demo_picture('books')] as $post_id => $key) {
     if ($key !== null) {
         identity_query('UPDATE posts SET image_key = ? WHERE id = ?', [$key, $post_id]);
     }
