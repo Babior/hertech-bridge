@@ -4,7 +4,8 @@
 // session, connects to the database once and loads the shared helper functions.
 
 // 1. Load the local config (each developer makes their own config/local.php)
-$config_file = __DIR__ . '/../config/local.php';
+// HERTECH_CONFIG (set on the server, never by a visitor) lets the tests use their own file
+$config_file = getenv('HERTECH_CONFIG') ?: __DIR__ . '/../config/local.php';
 if (!is_file($config_file)) {
     http_response_code(500);
     exit('Setup needed: copy config/local.example.php to config/local.php and fill in your values.');

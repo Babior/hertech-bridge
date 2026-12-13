@@ -1,36 +1,120 @@
 # HerTech Bridge
 
-## Team Umodzi - Team 03
+**Connect with purpose.** A professional network for volunteers, starting with STEM outreach for girls.
 
-Ashesi University
-Web Technologies 2026
+Team Umodzi (Team 03), Ashesi University, Web Technologies 2026: Francis Commey, Jamal Gbana, Precious Nyirenda, Ronald Ocloo.
+Supports UN Sustainable Development Goals 5 (gender equality) and 17 (partnerships).
 
-## Project Description
+![The community feed](docs/screenshots/feed.jpg)
 
-A web application connecting Ashesi female student
-volunteers with girls in nearby secondary schools
-through coding workshops and STEM outreach.
+| Finding opportunities | Measuring impact |
+|---|---|
+| ![Discover page](docs/screenshots/discover.jpg) | ![Impact dashboard](docs/screenshots/impact.jpg) |
 
-## Team Members
+## What it does
 
-- Francis Commey
-- Jamal Gbana
-- Precious Nyirenda
-- Ronald Ocloo
+| Area | Features |
+|---|---|
+| Accounts and network | Adult sign up, login, profiles, people and organisation search, follow, block |
+| Community | Feed, text and image posts, likes, comments, reports, moderation queue |
+| Organisations and volunteering | Organisation pages with admin verification, activities (draft, publish, close, cancel), search, apply, accept up to capacity |
+| Impact | Attendance, completion, hour claims and verification, anonymous before and after surveys, impact dashboard |
+| Safety and administration | Protected read-only youth accounts, account suspension, roles, escalated reports, audit log |
 
-## SDGs
+Built with plain PHP, MySQL or MariaDB (PDO), HTML, CSS and vanilla JavaScript. No framework, no Composer, no build step.
 
-- SDG 5: Gender Equality
-- SDG 17: Partnerships for the Goals
+## Run it on your computer
 
-## Technology Stack
+You need PHP 8.1 or newer with the `pdo_mysql`, `mbstring`, `fileinfo`, `gd` and `curl` extensions, and MySQL or MariaDB.
+XAMPP has all of these (check that `extension=gd` is switched on in `php.ini`).
 
-- HTML
-- CSS
-- JavaScript
-- PHP
-- MySQL
+1. Copy `config/local.example.php` to `config/local.php` and fill in your database details.
+   Set `upload_dir` to a folder outside the website folder.
+2. Create the database with demo content. You choose the password for the demo accounts (8 characters or more).
 
-## Project Status
+   macOS or Linux:
 
-Under development.
+   ```bash
+   DEMO_PASSWORD=choose-a-password php database/setup.php
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   $env:DEMO_PASSWORD="choose-a-password"; php database/setup.php
+   ```
+
+3. Start the site, either way:
+   - PHP's own server: set `base_url` to `''`, run `php -S localhost:8000 router.php`, open http://localhost:8000
+   - XAMPP: put the folder in `htdocs/hertech-bridge`, set `base_url` to `'/hertech-bridge'`, open http://localhost/hertech-bridge
+
+## Demo accounts
+
+All fictional. They use the password you chose.
+
+| Email | Who | Try |
+|---|---|---|
+| `volunteer1@test.example` | Kojo, volunteer | Feed, Discover, apply, Activity |
+| `owner@test.example` | Ama, runs Demo Bridge School | Accept applicants, attendance, survey codes |
+| `mod@test.example` | Moderator | Approve the waiting post |
+| `admin@test.example` | Admin | Verify the waiting organisation |
+| `super@test.example` | Super admin | Roles and audit log |
+| `youth@test.example` | Protected youth | Read-only curated feed |
+
+## A short demo
+
+1. As the volunteer, open **Discover** and apply for **Intro to coding**.
+2. As the organiser, open the activity, choose **Applications** and accept.
+3. Still as the organiser, choose **Attendance, hours and surveys**, create a survey code and open `survey.php` in a private window.
+4. As the admin, verify the waiting organisation. As the moderator, approve the waiting post.
+5. Open **Impact** to see the totals and the before and after survey comparison (from seeded demo data).
+
+Attendance can only be recorded after an activity has ended, so the demo data already includes finished ones.
+
+## Tests
+
+```bash
+php tests/run.php
+```
+
+It builds a separate database named after yours with `_test` on the end (dropped and rebuilt each run), starts the site and checks the main journeys and rules over HTTP. See [docs/test-matrix.md](docs/test-matrix.md) for what is and is not tested.
+
+## Security
+
+- Every change is a POST with a CSRF token, then a redirect.
+- All SQL values are bound parameters. All output is escaped.
+- Permissions are checked on the server for every page and action.
+- Places are given out inside a transaction with a row lock, so an activity cannot be overbooked.
+- Uploaded images are checked, re-encoded and stored outside the web root.
+- Survey codes are stored only as a hash. Answers carry no identity.
+
+## Folders
+
+```text
+*.php              pages
+actions/           form handlers, one folder per area
+includes/          shared helpers, one file per area
+assets/            styles, scripts, icon
+database/          schema, seed, demo data, setup
+tests/             end to end tests
+docs/              test records and screenshots
+config/            local.example.php (your local.php is never committed)
+```
+
+## Team work and ownership
+
+| Area | Owner |
+|---|---|
+| Accounts, network, shared layout | Ronald |
+| Community feed, images, moderation | Precious |
+| Organisations and volunteering | Francis |
+| Impact, administration, database | Jamal (schema and seed already written) |
+
+The organisation, volunteering, impact and admin pages on this branch are a first version added by Ronald so the whole journey can be shown. Francis and Jamal should review, change or replace them before anything is merged into `main`.
+
+## Known limits
+
+- A student demonstration. No email verification or password recovery.
+- The survey guessing limit is per browser session.
+- Not yet tested on the school server, on XAMPP or Windows, or on MySQL 8.
+- A real launch with children would need safeguarding checks and partner and guardian approval first.
