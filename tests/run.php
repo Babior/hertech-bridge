@@ -163,10 +163,10 @@ $clean = fn(Browser $b): bool => !preg_match('/(Fatal error|Warning<\/b>|Notice<
 
 echo "Visitors\n";
 $guest = new Browser($base);
-foreach (['/index.php', '/policies.php', '/survey.php', '/login.php', '/register.php'] as $page) {
+foreach (['/index.php', '/about.php', '/policies.php', '/survey.php', '/login.php', '/register.php'] as $page) {
     check("guest can open $page", $guest->get($page)->status === 200 && $clean($guest));
 }
-foreach (['/feed.php', '/discover.php', '/admin.php', '/activity.php', '/network.php'] as $page) {
+foreach (['/feed.php', '/discover.php', '/admin.php', '/activity.php', '/network.php', '/search.php', '/record.php', '/calendar.php?id=1'] as $page) {
     check("guest is sent to log in from $page", $guest->get($page)->status === 303 && str_contains($guest->location, 'login.php'));
 }
 foreach (['/config/local.php', '/database/schema.sql', '/includes/functions.php', '/.git/config', '/README.md', '/tests/run.php'] as $page) {
@@ -195,7 +195,8 @@ $id = fn(string $email): int => (int) value('SELECT id FROM users WHERE email = 
 
 echo "Every page opens for the right people\n";
 foreach (['/feed.php', '/discover.php', '/organizations.php', '/organization.php?id=1', '/opportunity.php?id=1', '/activity.php',
-          '/network.php', '/profile.php', '/profile-edit.php', '/impact.php', '/organization-edit.php', '/post.php?id=1'] as $page) {
+          '/network.php', '/profile.php', '/profile-edit.php', '/impact.php', '/organization-edit.php', '/post.php?id=1',
+          '/search.php?q=coding', '/record.php', '/profile.php?id=4'] as $page) {
     check("member opens $page", $kojo->get($page)->status === 200 && $clean($kojo));
 }
 foreach (['/opportunity-edit.php?organization_id=1', '/manage-applications.php?id=1', '/manage-impact.php?id=2',
@@ -212,7 +213,8 @@ check('member cannot open moderation', $kojo->get('/moderation.php')->status ===
 check('admin cannot open the audit log', $admin->get('/audit.php')->status === 403);
 check('admin does not own other organisations', $admin->get('/manage-impact.php?id=2')->status === 404);
 check('member cannot manage applications', $kojo->get('/manage-applications.php?id=1')->status === 404);
-foreach (['/discover.php', '/activity.php', '/impact.php', '/organizations.php', '/network.php', '/opportunity.php?id=1'] as $page) {
+foreach (['/discover.php', '/activity.php', '/impact.php', '/organizations.php', '/network.php', '/opportunity.php?id=1',
+          '/search.php?q=coding', '/record.php', '/calendar.php?id=1'] as $page) {
     check("youth account is refused $page", $youth->get($page)->status === 403);
 }
 check('youth feed shows the youth safe update', $youth->get('/feed.php')->status === 200 && $youth->sees('Coding is a skill you practise') && !$youth->sees('Just signed up'));
@@ -220,6 +222,21 @@ check('actions reject GET', $kojo->get('/actions/opportunities/apply.php')->stat
 check('actions reject a missing CSRF token', $kojo->post('/actions/opportunities/apply.php', ['opportunity_id' => 1], false)->status === 403);
 check('youth cannot apply', $youth->post('/actions/opportunities/apply.php', ['opportunity_id' => 1])->status === 403);
 check('admin cannot set roles', $admin->post('/actions/impact/set-user-role.php', ['user_id' => $id('tess@test.example'), 'role' => 'admin'])->status === 403);
+
+echo "Record, calendar and search\n";
+check('the record lists your own checked hours', $kojo->get('/record.php')->sees('Reading buddies') && $kojo->sees('Kojo Boateng'));
+check('the record leaves out other people\'s hours', !$kojo->sees('Science fair mentoring'));
+check('an activity downloads as a calendar file', $kojo->get('/calendar.php?id=1')->sees('BEGIN:VCALENDAR') && $kojo->sees('SUMMARY:Intro to coding'));
+check('a draft has no calendar file for others', $kojo->get('/calendar.php?id=3')->status === 404);
+$esi_link = 'profile.php?id=' . $id('volunteer2@test.example') . '"';
+check('search finds a person', $kojo->get('/search.php?q=Esi')->sees($esi_link));
+check('search survives SQL characters too', $kojo->get('/search.php?q=' . rawurlencode("%' OR 1=1 --"))->status === 200 && $clean($kojo) && !$kojo->sees($esi_link));
+check('search never shows a youth account', !$kojo->get('/search.php?q=Yaa')->sees('profile.php?id=' . $id('youth@test.example') . '"'));
+
+// The sample data already holds some history, so later checks count what changes
+$completed_before = (int) value("SELECT COUNT(*) FROM opportunities WHERE status = 'completed'");
+$audit_count = fn(): int => (int) value("SELECT COUNT(*) FROM audit_logs WHERE action IN ('organization_verify', 'activity_complete', 'hours_verify')");
+$audit_before = $audit_count();
 
 echo "Organisation and activity\n";
 $org_fields = ['organization_id' => 0, 'name' => 'Tess Robotics', 'type' => 'club', 'description' => 'Fictional test club.', 'location' => 'Accra'];
@@ -386,9 +403,9 @@ check('verifying more than claimed is refused', $hours() === 'submitted');
 $verify($tess, 90);
 check('the owner verifies the hours', $hours() === 'verified');
 check('the hours show on the volunteer activity page', (int) value("SELECT SUM(verified_minutes) FROM applications WHERE user_id = ?", [$id('volunteer1@test.example')]) === $minutes_before + 90 && $kojo->get('/activity.php')->sees('1.5 hours verified'));
-check('the public impact totals count the event', $guest->get('/index.php')->sees('Activities completed') && (int) value("SELECT COUNT(*) FROM opportunities WHERE status = 'completed'") === 3);
+check('the public impact totals count the event', $guest->get('/index.php')->sees('Activities completed') && (int) value("SELECT COUNT(*) FROM opportunities WHERE status = 'completed'") === $completed_before + 1);
 check('the impact page compares the seeded surveys, 40% before and 80% after', $kojo->get('/impact.php')->sees('<strong>40%</strong>') && $kojo->sees('<strong>80%</strong>'));
-check('decisions are in the audit log', (int) value("SELECT COUNT(*) FROM audit_logs WHERE action IN ('organization_verify', 'activity_complete', 'hours_verify')") === 3);
+check('decisions are in the audit log', $audit_count() === $audit_before + 3);
 
 echo "Feed, images and moderation\n";
 $kojo->post('/actions/community/save-post.php', ['post_id' => 0, 'body' => 'A test update from Kojo', 'organization_id' => 0, 'audience' => 'adult']);
@@ -450,6 +467,7 @@ check('a suspended organisation is hidden', $esi->get("/organization.php?id=$org
 $review_org('restore');
 check('and comes back when restored', $esi->get("/organization.php?id=$org")->status === 200);
 $kojo->post('/actions/identity/block.php', ['target_user_id' => $id('volunteer2@test.example'), 'intent' => 'block']);
+check('a blocked person leaves the search results', !$kojo->get('/search.php?q=Esi')->sees($esi_link));
 check('a blocked person and their comment disappear', !$kojo->get("/post.php?id=$post")->sees('Nice one') && $esi->get("/post.php?id=$post")->status === 404);
 $kojo->post('/actions/community/remove-post.php', ['post_id' => $post]);
 check('the author can remove their post', $post_status($post) === 'removed');

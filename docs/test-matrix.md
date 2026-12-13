@@ -2,9 +2,12 @@
 
 Run on 13 December 2026, macOS, PHP 8.5.12, MariaDB 12.2.2, PHP built-in server.
 
-- `php tests/run.php`: **136 passed, 0 failed**
-- Older identity checks (Ronald's, kept outside the repository) against the combined code: 207 passed, 1 expected failure (it looks for the "impact not available yet" message, and impact now exists)
-- Screens looked at in a browser: feed, discover, activity, applications, attendance, organisation, profile, impact, admin, moderation, survey and youth feed, at desktop or phone width
+- `php tests/run.php`: **154 passed, 0 failed**
+- A link crawl (script kept outside the repository) as a visitor and as seven test accounts: 528 pages and files, no broken links, PHP errors, repeated ids, unlabelled fields, unnamed buttons or images without alt text
+- Text colours checked for contrast in light and dark mode: none below 4.5:1
+- Screens looked at in a browser on a desktop width: home, sign in, join, about, policies, error page, feed, post, discover, activity, organisations, organisation, profile, edit profile, network, search, my activity, volunteer record, impact, survey, the organiser's forms, moderation, admin, audit log and the youth view
+- At phone width (375px): home, feed, discover, activity and organisation. In dark mode: feed and discover
+- Older identity checks (Ronald's, kept outside the repository) passed 207 with 1 expected failure on the earlier look. They read the old page markup and were not run again after the redesign. Form targets and field names are the same as in the version before it, apart from a new search box in the header
 
 | ID | Scenario (master guide, section 18) | Result | Not covered |
 |---|---|---|---|
@@ -26,6 +29,7 @@ Run on 13 December 2026, macOS, PHP 8.5.12, MariaDB 12.2.2, PHP built-in server.
 ## Still not run
 
 - XAMPP with Apache, Windows, MySQL 8, PHP 8.1, the school server
+- The heading font on Windows (Macs use Avenir Next Condensed, Windows should use Bahnschrift)
 - Checking that the `.htaccess` rules really block folders on Apache
 - Each owner testing their own area by hand, and a partner re-running it
 

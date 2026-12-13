@@ -77,6 +77,7 @@ unset($config, $required_keys, $key, $config_file);
 // 7. Shared helpers first, then each module's own include file (if it exists yet)
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/identity.php';
+require_once __DIR__ . '/ui.php';
 foreach (['community.php', 'opportunities.php', 'impact.php'] as $module_file) {
     if (is_file(__DIR__ . '/' . $module_file)) {
         require_once __DIR__ . '/' . $module_file;

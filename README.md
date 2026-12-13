@@ -1,15 +1,20 @@
-# HerTech Bridge
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hertech-logo-for-dark-slides.png">
+    <img src="docs/brand/hertech-logo.png" alt="HerTech Bridge" width="460">
+  </picture>
+</h1>
 
 **Connect with purpose.** A professional network for volunteers, starting with STEM outreach for girls.
 
 Team Umodzi (Team 03), Ashesi University, Web Technologies 2026: Francis Commey, Jamal Gbana, Precious Nyirenda, Ronald Ocloo.
 Supports UN Sustainable Development Goals 5 (gender equality) and 17 (partnerships).
 
-![The community feed](docs/screenshots/feed.jpg)
+![The home page](docs/screenshots/home.jpg)
 
-| Finding opportunities | Measuring impact |
-|---|---|
-| ![Discover page](docs/screenshots/discover.jpg) | ![Impact dashboard](docs/screenshots/impact.jpg) |
+| Community feed | Finding activities | Measuring impact |
+|---|---|---|
+| ![Community feed](docs/screenshots/feed.jpg) | ![Discover page](docs/screenshots/discover.jpg) | ![Impact dashboard](docs/screenshots/impact.jpg) |
 
 ## What it does
 
@@ -22,6 +27,17 @@ Supports UN Sustainable Development Goals 5 (gender equality) and 17 (partnershi
 | Safety and administration | Protected read-only youth accounts, account suspension, roles, escalated reports, audit log |
 
 Built with plain PHP, MySQL or MariaDB (PDO), HTML, CSS and vanilla JavaScript. No framework, no Composer, no build step.
+
+## The look
+
+The design comes from Ghana's strip-woven cloth, where many narrow strips are sewn into one piece.
+
+- Colours: gold, green, red, indigo and warm black on white. Dark mode uses the same names with new values.
+- Every activity has its own woven strip, coloured by its category. PHP draws the patterns as SVG, so there are no picture files to load.
+- The logo is an H whose crossbar is a bridge, woven in front of one post and behind the other. Copies for slides are in `docs/brand/`.
+
+The master guide (section 16) suggested purple `#6941C6` and teal `#0D9488`. This branch does not use them.
+To go back, change the `--color-primary` and `--color-accent` values in `assets/css/app.css`. The woven patterns and the logo have their own colours.
 
 ## Run it on your computer
 
@@ -111,6 +127,7 @@ config/            local.example.php (your local.php is never committed)
 | Impact, administration, database | Jamal (schema and seed already written) |
 
 The organisation, volunteering, impact and admin pages on this branch are a first version added by Ronald so the whole journey can be shown. Francis and Jamal should review, change or replace them before anything is merged into `main`.
+The redesign also changed how the feed, post and moderation pages look, so Precious should check those.
 
 ## Known limits
 

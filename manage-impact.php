@@ -47,7 +47,8 @@ function impact_hidden_fields(string $name, int $id): void
     <?php
 }
 ?>
-<p><a href="<?php echo e(url('opportunity.php?id=' . $opportunity_id)); ?>">&larr; <?php echo e($opportunity['title']); ?></a></p>
+<div class="medium">
+<a class="back-link" href="<?php echo e(url('opportunity.php?id=' . $opportunity_id)); ?>"><?php echo icon('back', 'icon icon-sm'); ?><?php echo e($opportunity['title']); ?></a>
 <div class="page-head">
     <div>
         <h1>Attendance, hours and surveys</h1>
@@ -69,7 +70,7 @@ function impact_hidden_fields(string $name, int $id): void
     <ul class="person-list">
 <?php foreach ($people as $person) : ?>
         <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($person['full_name'])); ?></span>
+            <?php echo avatar($person['full_name']); ?>
             <div class="person-info">
                 <a href="<?php echo e(url('profile.php?id=' . (int) $person['user_id'])); ?>"><?php echo e($person['full_name']); ?></a>
 <?php if ($person['hours_status'] === 'submitted') : ?>
@@ -114,7 +115,7 @@ function impact_hidden_fields(string $name, int $id): void
     <p class="form-hint">Count the people the activity reached. This can only be recorded once.</p>
     <form method="post" action="<?php echo e(url('actions/impact/complete-opportunity.php')); ?>" data-confirm="Complete this activity? The numbers cannot be changed later.">
         <?php impact_hidden_fields('opportunity_id', $opportunity_id); ?>
-        <div class="opp-form-row">
+        <div class="form-row">
             <div class="form-group">
                 <label for="actual_participants">People who took part</label>
                 <input type="number" id="actual_participants" name="actual_participants" min="0" max="100000" required>
@@ -160,4 +161,5 @@ function impact_hidden_fields(string $name, int $id): void
 <?php endforeach; ?>
     </ul>
 </section>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

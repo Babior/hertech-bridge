@@ -60,9 +60,9 @@ function admin_button(string $action, array $fields, string $label, string $clas
 </div>
 
 <div class="stat-grid">
-    <div class="card stat-card"><div class="stat-number"><?php echo e((string) $counts['members']); ?></div><div>Active accounts</div></div>
-    <div class="card stat-card"><div class="stat-number"><?php echo e((string) $counts['pending']); ?></div><div>Organisations waiting</div></div>
-    <div class="card stat-card"><div class="stat-number"><?php echo e((string) $counts['reports']); ?></div><div>Reports to handle</div></div>
+    <?php echo stat_tile('users', (string) $counts['members'], 'Active accounts'); ?>
+    <?php echo stat_tile('building', (string) $counts['pending'], 'Organisations waiting'); ?>
+    <?php echo stat_tile('flag', (string) $counts['reports'], 'Reports to handle'); ?>
 </div>
 
 <section class="card" aria-labelledby="orgs-heading">
@@ -136,7 +136,7 @@ function admin_button(string $action, array $fields, string $label, string $clas
     $can_change_status = $user_id !== $viewer_id && ($is_super || $user['role'] === 'member');
 ?>
         <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($user['full_name'])); ?></span>
+            <?php echo avatar($user['full_name']); ?>
             <div class="person-info">
                 <strong><?php echo e($user['full_name']); ?></strong>
                 <div class="muted small-text"><?php echo e($user['email']); ?> &middot; <?php echo e(str_replace('_', ' ', $user['role'])); ?> &middot; <?php echo e($user['account_type']); ?></div>

@@ -42,7 +42,8 @@ $page_title = $opportunity === null ? 'New activity' : 'Edit activity';
 $active_nav = 'discover';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="card narrow opp-form">
+<div class="medium"><a class="back-link" href="<?php echo e(url('organization.php?id=' . (int) $organization_id)); ?>"><?php echo icon('back', 'icon icon-sm'); ?><?php echo e($organization['name']); ?></a></div>
+<section class="card medium opp-form">
     <h1><?php echo e($page_title); ?></h1>
     <p class="muted">For <?php echo e($organization['name']); ?></p>
 <?php if ($has_applications) : ?>
@@ -58,9 +59,10 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="form-group">
             <label for="description">Description</label>
-            <textarea id="description" name="description" maxlength="2000" required><?php echo e($old['description']); ?></textarea>
+            <textarea id="description" name="description" maxlength="2000" required data-autogrow><?php echo e($old['description']); ?></textarea>
+            <small class="char-count" data-count-for="description"></small>
         </div>
-        <div class="opp-form-row">
+        <div class="form-row">
             <div class="form-group">
                 <label for="category">Category</label>
                 <select id="category" name="category"<?php echo $locked; ?>>
@@ -83,7 +85,7 @@ require __DIR__ . '/includes/header.php';
             <input type="text" id="location" name="location" maxlength="120" value="<?php echo e($old['location']); ?>"<?php echo $locked; ?>>
             <p class="form-hint">Leave empty for a remote activity.</p>
         </div>
-        <div class="opp-form-row">
+        <div class="form-row">
             <div class="form-group">
                 <label for="starts_at">Starts</label>
                 <input type="datetime-local" id="starts_at" name="starts_at" required value="<?php echo e($old['starts_at']); ?>"<?php echo $locked; ?>>
@@ -93,7 +95,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="datetime-local" id="ends_at" name="ends_at" required value="<?php echo e($old['ends_at']); ?>"<?php echo $locked; ?>>
             </div>
         </div>
-        <div class="opp-form-row">
+        <div class="form-row">
             <div class="form-group">
                 <label for="capacity">Volunteer places (1 to 100)</label>
                 <input type="number" id="capacity" name="capacity" min="1" max="100" required value="<?php echo e((string) $old['capacity']); ?>"<?php echo $locked; ?>>
@@ -106,7 +108,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
         </div>
-        <button type="submit" class="btn btn-primary">Save</button>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Save</button></div>
     </form>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

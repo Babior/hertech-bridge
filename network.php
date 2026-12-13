@@ -20,126 +20,140 @@ $active_nav = 'network';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<h1>Network</h1>
+<div class="page-head">
+    <div>
+        <h1>Network</h1>
+        <p class="muted">Find volunteers and organisations who care about the same things as you.</p>
+    </div>
+</div>
 
 <section class="card" aria-labelledby="search-heading">
-    <h2 id="search-heading">Find people and organizations</h2>
+    <h2 id="search-heading" class="visually-hidden">Find people and organizations</h2>
     <form class="search-form" method="get" action="<?php echo e(url('network.php')); ?>" role="search">
         <div class="form-group">
             <label for="q">Search by name, skill, school or place</label>
-            <input type="search" id="q" name="q" maxlength="100" value="<?php echo e($query); ?>">
+            <input type="search" id="q" name="q" maxlength="100" value="<?php echo e($query); ?>" placeholder="Try Python, mentoring or Accra">
         </div>
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" class="btn btn-primary"><?php echo icon('search'); ?>Search</button>
 <?php if ($query !== '') : ?>
         <a class="btn btn-secondary" href="<?php echo e(url('network.php')); ?>">Clear</a>
 <?php endif; ?>
     </form>
 </section>
 
-<section class="card" aria-labelledby="people-heading">
-    <h2 id="people-heading">People<?php echo $query !== '' ? ' matching "' . e($query) . '"' : ''; ?></h2>
+<div class="split">
+    <div>
+        <section aria-labelledby="people-heading">
+            <div class="section-title"><h2 id="people-heading">People<?php echo $query !== '' ? ' matching "' . e($query) . '"' : ''; ?></h2></div>
 <?php if (!$people) : ?>
-    <div class="empty-state"><?php echo $query !== '' ? 'No people match your search.' : 'There are no other members to show yet.'; ?></div>
+            <?php echo empty_state('users', $query !== '' ? 'No people match your search' : 'There are no other members to show yet'); ?>
 <?php else : ?>
-    <ul class="person-list">
+            <div class="card-grid">
 <?php foreach ($people as $person) : ?>
-        <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($person['full_name'])); ?></span>
-            <div class="person-info">
-                <a href="<?php echo e(url('profile.php?id=' . (int) $person['id'])); ?>"><?php echo e($person['full_name']); ?></a>
-<?php if ($person['headline'] !== '') : ?>
-                <div><?php echo e($person['headline']); ?></div>
+                <article class="card person-card">
+                    <?php echo avatar($person['full_name'], 'avatar-lg'); ?>
+                    <h3><a href="<?php echo e(url('profile.php?id=' . (int) $person['id'])); ?>"><?php echo e($person['full_name']); ?></a></h3>
+                    <p class="small-text"><?php echo e($person['headline']); ?></p>
+                    <p class="muted small-text"><?php echo e(implode(' · ', array_filter([$person['affiliation'], $person['location']]))); ?></p>
+<?php $skills = array_slice(split_skills($person['skills']), 0, 3); ?>
+<?php if ($skills) : ?>
+                    <ul class="chip-list">
+<?php foreach ($skills as $skill) : ?>
+                        <li><span class="badge badge-quiet"><?php echo e($skill); ?></span></li>
+<?php endforeach; ?>
+                    </ul>
 <?php endif; ?>
-                <div class="muted small-text">
-                    <?php echo e($person['affiliation']); ?>
-<?php if ($person['affiliation'] !== '' && $person['location'] !== '') : ?> &middot; <?php endif; ?>
-                    <?php echo e($person['location']); ?>
-                </div>
-            </div>
-            <div class="person-actions">
+                    <div class="person-actions">
 <?php print_follow_button('user', (int) $person['id'], (bool) $person['is_following'], $person['full_name']); ?>
 <?php print_block_button((int) $person['id'], false, $person['full_name']); ?>
-            </div>
-        </li>
+                    </div>
+                </article>
 <?php endforeach; ?>
-    </ul>
+            </div>
 <?php endif; ?>
-</section>
+        </section>
 
-<section class="card" aria-labelledby="orgs-heading">
-    <h2 id="orgs-heading">Organizations<?php echo $query !== '' ? ' matching "' . e($query) . '"' : ''; ?></h2>
+        <section class="card" aria-labelledby="orgs-heading">
+            <div class="card-head">
+                <h2 id="orgs-heading">Organisations<?php echo $query !== '' ? ' matching "' . e($query) . '"' : ''; ?></h2>
+                <a href="<?php echo e(url('organizations.php')); ?>">See all</a>
+            </div>
 <?php if (!$organizations) : ?>
-    <div class="empty-state"><?php echo $query !== '' ? 'No verified organizations match your search.' : 'There are no verified organizations to show yet.'; ?></div>
+            <p class="muted"><?php echo $query !== '' ? 'No verified organizations match your search.' : 'There are no verified organizations to show yet.'; ?></p>
 <?php else : ?>
-    <ul class="person-list">
+            <ul class="person-list">
 <?php foreach ($organizations as $organization) : ?>
-        <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($organization['name'])); ?></span>
-            <div class="person-info">
-                <a href="<?php echo e(url('organization.php?id=' . (int) $organization['id'])); ?>"><?php echo e($organization['name']); ?></a>
-                <div class="muted small-text"><?php echo e(ucfirst($organization['type'])); ?><?php echo $organization['location'] !== '' ? ' &middot; ' . e($organization['location']) : ''; ?></div>
-            </div>
-            <div class="person-actions">
+                <li class="person-row">
+                    <?php echo avatar($organization['name'], 'avatar-square'); ?>
+                    <div class="person-info">
+                        <a href="<?php echo e(url('organization.php?id=' . (int) $organization['id'])); ?>"><?php echo e($organization['name']); ?></a><?php echo verified_mark(); ?>
+                        <div class="muted small-text"><?php echo e((OPP_ORG_TYPES[$organization['type']] ?? ucfirst($organization['type'])) . ($organization['location'] !== '' ? ' · ' . $organization['location'] : '')); ?></div>
+                    </div>
+                    <div class="person-actions">
 <?php print_follow_button('organization', (int) $organization['id'], (bool) $organization['is_following'], $organization['name']); ?>
-            </div>
-        </li>
+                    </div>
+                </li>
 <?php endforeach; ?>
-    </ul>
+            </ul>
 <?php endif; ?>
-</section>
+        </section>
+    </div>
 
-<section class="card" aria-labelledby="following-heading">
-    <h2 id="following-heading">You follow</h2>
+    <aside aria-label="Your connections">
+        <section class="card" aria-labelledby="following-heading">
+            <div class="card-head"><h2 id="following-heading">You follow</h2></div>
 <?php if (!$followed_people && !$followed_organizations) : ?>
-    <div class="empty-state">You are not following anyone yet. Use the search above to find people and organizations.</div>
+            <p class="muted small-text">You are not following anyone yet. Use the search above to find people and organizations.</p>
 <?php else : ?>
-    <ul class="person-list">
+            <ul class="person-list">
 <?php foreach ($followed_people as $person) : ?>
-        <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($person['full_name'])); ?></span>
-            <div class="person-info">
-                <a href="<?php echo e(url('profile.php?id=' . (int) $person['id'])); ?>"><?php echo e($person['full_name']); ?></a>
-                <div class="muted small-text"><?php echo e($person['headline']); ?></div>
-            </div>
-            <div class="person-actions">
+                <li class="person-row">
+                    <?php echo avatar($person['full_name'], 'avatar-sm'); ?>
+                    <div class="person-info">
+                        <a href="<?php echo e(url('profile.php?id=' . (int) $person['id'])); ?>"><?php echo e($person['full_name']); ?></a>
+                        <div class="muted small-text"><?php echo e($person['headline']); ?></div>
+                    </div>
+                    <div class="person-actions">
 <?php print_follow_button('user', (int) $person['id'], true, $person['full_name']); ?>
-            </div>
-        </li>
+                    </div>
+                </li>
 <?php endforeach; ?>
 <?php foreach ($followed_organizations as $organization) : ?>
-        <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($organization['name'])); ?></span>
-            <div class="person-info">
-                <a href="<?php echo e(url('organization.php?id=' . (int) $organization['id'])); ?>"><?php echo e($organization['name']); ?></a>
-                <div class="muted small-text">Organization</div>
-            </div>
-            <div class="person-actions">
+                <li class="person-row">
+                    <?php echo avatar($organization['name'], 'avatar-sm avatar-square'); ?>
+                    <div class="person-info">
+                        <a href="<?php echo e(url('organization.php?id=' . (int) $organization['id'])); ?>"><?php echo e($organization['name']); ?></a>
+                        <div class="muted small-text">Organisation</div>
+                    </div>
+                    <div class="person-actions">
 <?php print_follow_button('organization', (int) $organization['id'], true, $organization['name']); ?>
-            </div>
-        </li>
+                    </div>
+                </li>
 <?php endforeach; ?>
-    </ul>
+            </ul>
 <?php endif; ?>
-</section>
+        </section>
 
-<section class="card" aria-labelledby="blocked-heading">
-    <h2 id="blocked-heading">People you blocked</h2>
+        <section class="card" aria-labelledby="blocked-heading">
+            <div class="card-head"><h2 id="blocked-heading">People you blocked</h2></div>
 <?php if (!$blocked_people) : ?>
-    <div class="empty-state">You have not blocked anyone.</div>
+            <p class="muted small-text">You have not blocked anyone.</p>
 <?php else : ?>
-    <ul class="person-list">
+            <ul class="person-list">
 <?php foreach ($blocked_people as $person) : ?>
-        <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($person['full_name'])); ?></span>
-            <div class="person-info"><?php echo e($person['full_name']); ?></div>
-            <div class="person-actions">
+                <li class="person-row">
+                    <?php echo avatar($person['full_name'], 'avatar-sm'); ?>
+                    <div class="person-info"><?php echo e($person['full_name']); ?></div>
+                    <div class="person-actions">
 <?php print_block_button((int) $person['id'], true, $person['full_name']); ?>
-            </div>
-        </li>
+                    </div>
+                </li>
 <?php endforeach; ?>
-    </ul>
-    <p class="muted small-text">Unblocking does not bring back old follows. You can follow each other again later if you both want to.</p>
+            </ul>
+            <p class="muted small-text">Unblocking does not bring back old follows. You can follow each other again later if you both want to.</p>
 <?php endif; ?>
-</section>
+        </section>
+    </aside>
+</div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

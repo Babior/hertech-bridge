@@ -8,9 +8,15 @@ $active_nav = '';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<h1>Our policies</h1>
-<p class="muted">HerTech Bridge is a student demonstration project. All people, organizations and activities in the demo are fictional. This text is a draft for the team to review.</p>
+<div class="page-head">
+    <div>
+        <h1>Our policies</h1>
+        <p class="muted">HerTech Bridge is a university project. All people, organisations and activities shown are sample data. This text is a draft for the team to review.</p>
+    </div>
+</div>
 
+<div class="split">
+    <div>
 <section class="card" id="privacy" aria-labelledby="privacy-heading">
     <h2 id="privacy-heading">Privacy</h2>
     <ul>
@@ -21,6 +27,7 @@ require __DIR__ . '/includes/header.php';
         <li>Please do not share a precise home address. Use a city or region for your location.</li>
         <li>We do not send email in this demo, so there is no email verification or password recovery yet.</li>
         <li>Surveys are anonymous. We save the five answers and the time, never a name, email or device with them.</li>
+        <li>Your volunteer record is shown only to you. You choose whether to print or share it.</li>
     </ul>
 </section>
 
@@ -52,5 +59,18 @@ require __DIR__ . '/includes/header.php';
         <li>Moderators review reports and may escalate account problems to an administrator.</li>
     </ul>
 </section>
+    </div>
+    <aside class="sticky-side" aria-label="On this page">
+        <div class="card">
+            <h2>On this page</h2>
+            <ul class="contents-list">
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#conduct">Community conduct</a></li>
+                <li><a href="#safeguarding">Safeguarding</a></li>
+                <li><a href="#reporting">Reporting a problem</a></li>
+            </ul>
+        </div>
+    </aside>
+</div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

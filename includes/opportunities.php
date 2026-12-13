@@ -73,6 +73,40 @@ function get_open_opportunities(int $limit = 50): array
     )->fetchAll();
 }
 
+// Upcoming activities this viewer may open, optionally narrowed by words and category.
+// Organisations in a block pair with the viewer are left out. The SQL text is fixed.
+function opp_search(int $viewer_id, string $query = '', string $category = '', int $limit = 50): array
+{
+    $sql = OPP_SELECT . " WHERE p.status = 'open' AND p.starts_at > UTC_TIMESTAMP()
+        AND o.status = 'verified' AND u.status = 'active' AND u.account_type = 'adult'
+        AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker_id = ? AND b.blocked_id = o.owner_user_id)
+                                                OR (b.blocked_id = ? AND b.blocker_id = o.owner_user_id))";
+    $params = [$viewer_id, $viewer_id];
+    if ($query !== '') {
+        $pattern = search_pattern($query);
+        $sql .= " AND (p.title LIKE ? ESCAPE '!' OR p.description LIKE ? ESCAPE '!'
+                       OR p.location LIKE ? ESCAPE '!' OR o.name LIKE ? ESCAPE '!')";
+        array_push($params, $pattern, $pattern, $pattern, $pattern);
+    }
+    if ($category !== '' && array_key_exists($category, OPP_CATEGORIES)) {
+        $sql .= ' AND p.category = ?';
+        $params[] = $category;
+    }
+    $sql .= ' ORDER BY p.starts_at ASC, p.id ASC LIMIT ?';
+    $params[] = $limit;
+    return identity_query($sql, $params)->fetchAll();
+}
+
+// The viewer's own application status for each activity: [activity id => status]
+function opp_my_statuses(int $user_id): array
+{
+    $mine = [];
+    foreach (identity_query('SELECT opportunity_id, status FROM applications WHERE user_id = ?', [$user_id]) as $row) {
+        $mine[(int) $row['opportunity_id']] = $row['status'];
+    }
+    return $mine;
+}
+
 // ---------- Organisations ----------
 
 function opp_get_organization(int $organization_id): ?array
@@ -249,31 +283,56 @@ function opp_format_when(array $opportunity): string
     return date('j M Y, H:i', $start) . ' to ' . date('j M Y, H:i', $end);
 }
 
-// One activity card, used on the discover and organisation pages
+// A day and short month in a small box, for lists and cards
+function opp_date_parts(string $utc): array
+{
+    $time = strtotime($utc . ' UTC');
+    return [date('j', $time), date('M', $time)];
+}
+
+// One activity card, used on the discover, search and organisation pages
 function opp_print_card(array $opportunity, ?string $my_status = null, bool $show_status = false): void
 {
-    $start = strtotime($opportunity['starts_at'] . ' UTC');
+    [$day, $month] = opp_date_parts($opportunity['starts_at']);
+    $capacity = max(1, (int) $opportunity['capacity']);
+    $left = opp_spots_left($opportunity);
     ?>
-    <article class="card opp-card">
-        <div class="opp-date" aria-hidden="true">
-            <span class="opp-date-day"><?php echo e(date('j', $start)); ?></span>
-            <span class="opp-date-month"><?php echo e(date('M', $start)); ?></span>
-        </div>
+    <article class="opp-card">
+        <div class="opp-card-art"><?php echo weave_strip($opportunity['category'], (int) $opportunity['id']); ?></div>
+        <p class="opp-date" aria-hidden="true">
+            <span class="opp-date-day"><?php echo e($day); ?></span>
+            <span class="opp-date-month"><?php echo e($month); ?></span>
+        </p>
         <div class="opp-card-body">
-            <h3><a href="<?php echo e(url('opportunity.php?id=' . (int) $opportunity['id'])); ?>"><?php echo e($opportunity['title']); ?></a></h3>
-            <p class="muted small-text"><?php echo e($opportunity['organization_name']); ?> &middot; <?php echo e(opp_place($opportunity)); ?></p>
-            <p class="small-text"><?php echo e(opp_format_when($opportunity)); ?></p>
-            <p class="row">
-                <span class="badge"><?php echo e(OPP_CATEGORIES[$opportunity['category']]); ?></span>
+            <p class="row opp-tags">
+                <span class="badge badge-quiet"><?php echo e(OPP_CATEGORIES[$opportunity['category']]); ?></span>
 <?php if ($show_status) : ?>
                 <?php echo opp_status_badge($opportunity['status']); ?>
 <?php endif; ?>
-<?php if ($my_status !== null) : ?>
-                <span class="small-text">Your application: <?php echo opp_status_badge($my_status); ?></span>
-<?php else : ?>
-                <span class="small-text muted"><?php echo e((string) opp_spots_left($opportunity)); ?> of <?php echo e((string) (int) $opportunity['capacity']); ?> places left</span>
+<?php if ((int) $opportunity['child_facing'] === 1) : ?>
+                <span class="badge badge-teal">With children</span>
 <?php endif; ?>
             </p>
+            <h3><a href="<?php echo e(url('opportunity.php?id=' . (int) $opportunity['id'])); ?>"><?php echo e($opportunity['title']); ?></a></h3>
+            <p class="opp-meta"><strong><?php echo e($opportunity['organization_name']); ?></strong> &middot; <?php echo e(opp_place($opportunity)); ?></p>
+            <p class="opp-meta"><?php echo e(opp_format_when($opportunity)); ?></p>
+            <div class="opp-card-foot">
+<?php if ($opportunity['status'] === 'completed') : ?>
+                <span><?php echo (int) $opportunity['actual_participants']; ?> took part, <?php echo (int) $opportunity['actual_girls']; ?> girls</span>
+<?php elseif ($opportunity['status'] === 'cancelled') : ?>
+                <span>This activity was cancelled.</span>
+<?php else : ?>
+<?php if ($capacity <= 12) : ?>
+                <span class="seats" aria-hidden="true"><?php echo str_repeat('<i class="taken"></i>', $capacity - $left) . str_repeat('<i></i>', $left); ?></span>
+<?php else : ?>
+                <progress class="meter" max="<?php echo $capacity; ?>" value="<?php echo $capacity - $left; ?>" aria-label="Volunteer places filled"></progress>
+<?php endif; ?>
+                <span><?php echo $left === 0 ? 'Full' : e($left . ' of ' . $capacity . ' places left'); ?></span>
+<?php endif; ?>
+<?php if ($my_status !== null) : ?>
+                <span class="opp-mine">Your application: <?php echo opp_status_badge($my_status); ?></span>
+<?php endif; ?>
+            </div>
         </div>
     </article>
     <?php

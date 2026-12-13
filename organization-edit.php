@@ -22,7 +22,8 @@ $page_title = $organization === null ? 'Request an organisation page' : 'Edit or
 $active_nav = 'discover';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="card narrow opp-form">
+<div class="medium"><a class="back-link" href="<?php echo e(url('organizations.php')); ?>"><?php echo icon('back', 'icon icon-sm'); ?>Organisations</a></div>
+<section class="card medium opp-form">
     <h1><?php echo e($page_title); ?></h1>
 <?php if ($locked) : ?>
     <p class="form-hint">This page is verified, so only the description and location can change.</p>
@@ -47,13 +48,14 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="form-group">
             <label for="description">Description</label>
-            <textarea id="description" name="description" maxlength="2000" required><?php echo e($old['description']); ?></textarea>
+            <textarea id="description" name="description" maxlength="2000" required data-autogrow><?php echo e($old['description']); ?></textarea>
+            <small class="char-count" data-count-for="description"></small>
         </div>
         <div class="form-group">
             <label for="location">Location (city or region)</label>
             <input type="text" id="location" name="location" maxlength="100" required value="<?php echo e($old['location']); ?>">
         </div>
-        <button type="submit" class="btn btn-primary">Save</button>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Save</button></div>
     </form>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

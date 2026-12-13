@@ -11,29 +11,14 @@ if (!array_key_exists($category, OPP_CATEGORIES)) {
     $category = '';
 }
 
-// The SQL text is fixed. Only the values are added as parameters.
-$sql = OPP_SELECT . " WHERE p.status = 'open' AND p.starts_at > UTC_TIMESTAMP()
-    AND o.status = 'verified' AND u.status = 'active' AND u.account_type = 'adult'
-    AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.blocker_id = ? AND b.blocked_id = o.owner_user_id)
-                                            OR (b.blocked_id = ? AND b.blocker_id = o.owner_user_id))";
-$params = [$viewer_id, $viewer_id];
-if ($query !== '') {
-    $pattern = search_pattern($query);
-    $sql .= " AND (p.title LIKE ? ESCAPE '!' OR p.description LIKE ? ESCAPE '!'
-                   OR p.location LIKE ? ESCAPE '!' OR o.name LIKE ? ESCAPE '!')";
-    array_push($params, $pattern, $pattern, $pattern, $pattern);
-}
-if ($category !== '') {
-    $sql .= ' AND p.category = ?';
-    $params[] = $category;
-}
-$sql .= ' ORDER BY p.starts_at ASC, p.id ASC LIMIT 50';
-$opportunities = identity_query($sql, $params)->fetchAll();
+$opportunities = opp_search($viewer_id, $query, $category);
+$mine = opp_my_statuses($viewer_id);
 
-$mine = [];
-foreach (identity_query('SELECT opportunity_id, status FROM applications WHERE user_id = ?', [$viewer_id]) as $row) {
-    $mine[(int) $row['opportunity_id']] = $row['status'];
-}
+// The link behind each category chip keeps the words already searched for
+$chip_url = function (string $value) use ($query): string {
+    $parts = array_filter(['q' => $query, 'category' => $value], fn(string $part): bool => $part !== '');
+    return url('discover.php' . ($parts ? '?' . http_build_query($parts) : ''));
+};
 
 $page_title = 'Discover';
 $active_nav = 'discover';
@@ -42,34 +27,43 @@ require __DIR__ . '/includes/header.php';
 <div class="page-head">
     <div>
         <h1>Discover opportunities</h1>
-        <p class="muted">Upcoming volunteering activities from verified organisations.</p>
+        <p class="muted">Upcoming activities from verified organisations.</p>
     </div>
-    <a class="btn btn-secondary" href="<?php echo e(url('organizations.php')); ?>">Browse organisations</a>
+    <div class="row">
+        <a class="btn btn-secondary" href="<?php echo e(url('organizations.php')); ?>"><?php echo icon('building'); ?>Organisations</a>
+        <a class="btn btn-secondary" href="<?php echo e(url('activity.php')); ?>"><?php echo icon('calendar'); ?>My activity</a>
+    </div>
 </div>
 
-<form class="card search-form" method="get" action="<?php echo e(url('discover.php')); ?>" role="search">
-    <div class="form-group">
-        <label for="q">Search by title, organisation or place</label>
-        <input type="search" id="q" name="q" maxlength="100" value="<?php echo e($query); ?>">
-    </div>
-    <div class="form-group opp-filter">
-        <label for="category">Category</label>
-        <select id="category" name="category">
-            <option value="">All categories</option>
+<div class="card opp-filters">
+    <form class="search-form" method="get" action="<?php echo e(url('discover.php')); ?>" role="search">
+        <div class="form-group">
+            <label for="q">Search by title, organisation or place</label>
+            <input type="search" id="q" name="q" maxlength="100" value="<?php echo e($query); ?>" placeholder="Try coding, reading or Berekuso">
+        </div>
+<?php if ($category !== '') : ?>
+        <input type="hidden" name="category" value="<?php echo e($category); ?>">
+<?php endif; ?>
+        <button type="submit" class="btn btn-primary"><?php echo icon('search'); ?>Search</button>
+    </form>
+    <nav aria-label="Filter by category">
+        <ul class="chip-list">
+            <li><a class="chip" href="<?php echo e($chip_url('')); ?>"<?php echo $category === '' ? ' aria-current="true"' : ''; ?>>All</a></li>
 <?php foreach (OPP_CATEGORIES as $value => $label) : ?>
-            <option value="<?php echo e($value); ?>"<?php echo $category === $value ? ' selected' : ''; ?>><?php echo e($label); ?></option>
+            <li><a class="chip" href="<?php echo e($chip_url($value)); ?>"<?php echo $category === $value ? ' aria-current="true"' : ''; ?>><?php echo e($label); ?></a></li>
 <?php endforeach; ?>
-        </select>
-    </div>
-    <button type="submit" class="btn btn-primary">Search</button>
-</form>
+        </ul>
+    </nav>
+</div>
 
 <?php if (!$opportunities) : ?>
-<div class="empty-state">No upcoming activities match your search.</div>
-<?php endif; ?>
+<?php echo empty_state('compass', 'No upcoming activities match your search', 'Try fewer words or another category.', 'discover.php', 'Show everything'); ?>
+<?php else : ?>
+<p class="opp-result-count"><?php echo e(count($opportunities) . (count($opportunities) === 1 ? ' activity' : ' activities')); ?>, soonest first</p>
 <div class="opp-list">
 <?php foreach ($opportunities as $opportunity) : ?>
 <?php opp_print_card($opportunity, $mine[(int) $opportunity['id']] ?? null); ?>
 <?php endforeach; ?>
 </div>
+<?php endif; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

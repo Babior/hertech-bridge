@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="feed-layout feed-layout--single">
 <section class="feed-main">
-    <p><a href="<?= e(url('feed.php')) ?>">← Back to feed</a></p>
+    <a class="back-link" href="<?= e(url('feed.php')) ?>"><?= icon('back', 'icon icon-sm') ?>Back to feed</a>
 
     <?php if ($preview): ?>
         <div class="alert feed-preview-note" role="status">
@@ -58,17 +58,17 @@ require __DIR__ . '/includes/header.php';
     <article class="card feed-post">
         <header class="feed-post-head">
             <?php if ($is_youth): ?>
-                <span class="feed-avatar" aria-hidden="true"><?= e(community_initials($post['organization_name'] ?? '')) ?></span>
-                <div>
-                    <strong><?= e($post['organization_name'] ?? '') ?></strong>
+                <?= avatar($post['organization_name'] ?? '', 'avatar-square') ?>
+                <div class="feed-post-who">
+                    <strong><?= e($post['organization_name'] ?? '') ?></strong><?= verified_mark() ?>
                     <div class="feed-meta"><?= e(community_format_date($post['created_at'])) ?></div>
                 </div>
             <?php else: ?>
-                <span class="feed-avatar" aria-hidden="true"><?= e(community_initials($post['author_name'])) ?></span>
-                <div>
-                    <a href="<?= e(url('profile.php?id=' . (int) $post['author_user_id'])) ?>"><strong><?= e($post['author_name']) ?></strong></a>
+                <?= avatar($post['author_name']) ?>
+                <div class="feed-post-who">
+                    <a href="<?= e(url('profile.php?id=' . (int) $post['author_user_id'])) ?>"><?= e($post['author_name']) ?></a>
                     <?php if ($post['organization_id'] !== null): ?>
-                        for <a href="<?= e(url('organization.php?id=' . (int) $post['organization_id'])) ?>"><?= e($post['organization_name']) ?></a>
+                        <span class="feed-org">for <a href="<?= e(url('organization.php?id=' . (int) $post['organization_id'])) ?>"><?= e($post['organization_name']) ?></a></span>
                     <?php endif; ?>
                     <div class="feed-meta">
                         <?= e(community_format_date($post['created_at'])) ?>
@@ -91,9 +91,7 @@ require __DIR__ . '/includes/header.php';
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="post_id" value="<?= e((string) $post_id) ?>">
                     <input type="hidden" name="intent" value="<?= $likes['liked_by_me'] ? 'unlike' : 'like' ?>">
-                    <button type="submit" class="btn btn-secondary" aria-pressed="<?= $likes['liked_by_me'] ? 'true' : 'false' ?>">
-                        <?= $likes['liked_by_me'] ? 'Unlike' : 'Like' ?> (<?= e((string) $likes['like_count']) ?>)
-                    </button>
+                    <button type="submit" class="btn btn-ghost btn-sm" aria-pressed="<?= $likes['liked_by_me'] ? 'true' : 'false' ?>"><?= icon('heart', 'icon icon-sm') ?><?= $likes['liked_by_me'] ? 'Unlike' : 'Like' ?> (<?= e((string) $likes['like_count']) ?>)</button>
                 </form>
             </div>
         <?php endif; ?>
@@ -102,7 +100,7 @@ require __DIR__ . '/includes/header.php';
             <div class="feed-owner-tools">
                 <?php if ($can_edit): ?>
                     <details class="feed-edit">
-                        <summary>Edit post</summary>
+                        <summary><?= icon('edit', 'icon icon-sm') ?>Edit post</summary>
                         <form method="post" action="<?= e(url('actions/community/save-post.php')) ?>" enctype="multipart/form-data">
                             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                             <input type="hidden" name="post_id" value="<?= e((string) $post_id) ?>">
@@ -133,14 +131,14 @@ require __DIR__ . '/includes/header.php';
                 <form method="post" action="<?= e(url('actions/community/remove-post.php')) ?>">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="post_id" value="<?= e((string) $post_id) ?>">
-                    <button type="submit" class="btn btn-secondary feed-danger">Remove post</button>
+                    <button type="submit" class="btn btn-danger btn-sm">Remove post</button>
                 </form>
             </div>
         <?php endif; ?>
 
         <?php if ($normal_view && !$is_author): ?>
             <details class="feed-report">
-                <summary>Report this post</summary>
+                <summary><?= icon('flag', 'icon icon-sm') ?>Report this post</summary>
                 <form method="post" action="<?= e(url('actions/community/report.php')) ?>">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="target_type" value="post">
@@ -174,7 +172,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="hidden" name="post_id" value="<?= e((string) $post_id) ?>">
                 <div class="form-group">
                     <label for="comment-body">Add a comment</label>
-                    <textarea id="comment-body" name="body" rows="2" maxlength="1000" required></textarea>
+                    <textarea id="comment-body" name="body" rows="2" maxlength="1000" required data-autogrow placeholder="Write something helpful"></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Comment</button>
             </form>
@@ -185,18 +183,20 @@ require __DIR__ . '/includes/header.php';
             <ul class="feed-comment-list">
                 <?php foreach ($comments as $comment): $cid = (int) $comment['id']; ?>
                     <li class="feed-comment">
+                        <?= avatar($comment['author_name'], 'avatar-sm') ?>
+                        <div>
                         <a href="<?= e(url('profile.php?id=' . (int) $comment['author_user_id'])) ?>"><strong><?= e($comment['author_name']) ?></strong></a>
-                        <span class="feed-meta"><?= e(community_format_date($comment['created_at'])) ?></span>
+                        <span class="feed-meta" title="<?= e(community_format_date($comment['created_at'])) ?>"><?= e(time_ago($comment['created_at'])) ?></span>
                         <p><?= nl2br(e($comment['body'])) ?></p>
                         <?php if ((int) $comment['author_user_id'] === $viewer_id): ?>
                             <form method="post" action="<?= e(url('actions/community/remove-comment.php')) ?>">
                                 <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                                 <input type="hidden" name="comment_id" value="<?= e((string) $cid) ?>">
-                                <button type="submit" class="btn btn-secondary feed-danger">Remove my comment</button>
+                                <button type="submit" class="btn btn-ghost btn-sm feed-danger">Remove my comment</button>
                             </form>
                         <?php else: ?>
                             <details class="feed-report">
-                                <summary>Report comment</summary>
+                                <summary><?= icon('flag', 'icon icon-sm') ?>Report comment</summary>
                                 <form method="post" action="<?= e(url('actions/community/report.php')) ?>">
                                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                                     <input type="hidden" name="target_type" value="comment">
@@ -219,6 +219,7 @@ require __DIR__ . '/includes/header.php';
                                 </form>
                             </details>
                         <?php endif; ?>
+                        </div>
                     </li>
                 <?php endforeach; ?>
             </ul>

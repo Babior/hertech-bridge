@@ -22,7 +22,8 @@ $page_title = 'Applications';
 $active_nav = 'discover';
 require __DIR__ . '/includes/header.php';
 ?>
-<p><a href="<?php echo e(url('opportunity.php?id=' . $opportunity_id)); ?>">&larr; <?php echo e($opportunity['title']); ?></a></p>
+<div class="medium">
+<a class="back-link" href="<?php echo e(url('opportunity.php?id=' . $opportunity_id)); ?>"><?php echo icon('back', 'icon icon-sm'); ?><?php echo e($opportunity['title']); ?></a>
 <div class="page-head">
     <div>
         <h1>Applications</h1>
@@ -37,7 +38,7 @@ require __DIR__ . '/includes/header.php';
     <ul class="person-list">
 <?php foreach ($applications as $application) : ?>
         <li class="person-row">
-            <span class="avatar" aria-hidden="true"><?php echo e(user_initials($application['full_name'])); ?></span>
+            <?php echo avatar($application['full_name']); ?>
             <div class="person-info">
                 <a href="<?php echo e(url('profile.php?id=' . (int) $application['user_id'])); ?>"><?php echo e($application['full_name']); ?></a>
                 <div class="muted small-text"><?php echo e($application['headline']); ?></div>
@@ -46,7 +47,7 @@ require __DIR__ . '/includes/header.php';
             <?php echo opp_status_badge($application['status']); ?>
 <?php if ($open && $application['status'] === 'pending') : ?>
             <div class="person-actions">
-<?php foreach (['accept' => ['Accept', 'btn-primary'], 'reject' => ['Reject', 'btn-danger']] as $decision => $button) : ?>
+<?php foreach (['accept' => ['Accept', 'btn-primary btn-sm'], 'reject' => ['Reject', 'btn-danger btn-sm']] as $decision => $button) : ?>
                 <form method="post" action="<?php echo e(url('actions/opportunities/review-application.php')); ?>">
                     <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                     <input type="hidden" name="application_id" value="<?php echo e((string) (int) $application['id']); ?>">
@@ -61,4 +62,5 @@ require __DIR__ . '/includes/header.php';
     </ul>
 <?php endif; ?>
 </section>
+</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

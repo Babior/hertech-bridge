@@ -16,7 +16,8 @@ $active_nav = 'profile';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="card narrow">
+<div class="medium"><a class="back-link" href="<?php echo e(url('profile.php')); ?>"><?php echo icon('back', 'icon icon-sm'); ?>Your profile</a></div>
+<section class="card medium">
     <h1>Edit profile</h1>
     <p class="muted">Other adult members can see this information. Your email address and birth date are never shown.</p>
 
@@ -34,16 +35,18 @@ require __DIR__ . '/includes/header.php';
             <p class="form-hint">For example: Software engineer and mentor. Up to 120 characters.</p>
         </div>
 
-        <div class="form-group">
-            <label for="affiliation">Affiliation</label>
-            <input type="text" id="affiliation" name="affiliation" maxlength="120" value="<?php echo e($field('affiliation')); ?>">
-            <p class="form-hint">Your school, university or workplace.</p>
-        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="affiliation">Affiliation</label>
+                <input type="text" id="affiliation" name="affiliation" maxlength="120" value="<?php echo e($field('affiliation')); ?>">
+                <p class="form-hint">Your school, university or workplace.</p>
+            </div>
 
-        <div class="form-group">
-            <label for="location">Location</label>
-            <input type="text" id="location" name="location" maxlength="100" value="<?php echo e($field('location')); ?>">
-            <p class="form-hint">City or region only, for example Accra. Please do not add a street address.</p>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" maxlength="100" value="<?php echo e($field('location')); ?>">
+                <p class="form-hint">City or region only, for example Accra. Please do not add a street address.</p>
+            </div>
         </div>
 
         <div class="form-group">
@@ -54,11 +57,12 @@ require __DIR__ . '/includes/header.php';
 
         <div class="form-group">
             <label for="bio">Bio</label>
-            <textarea id="bio" name="bio" maxlength="1000"><?php echo e($field('bio')); ?></textarea>
+            <textarea id="bio" name="bio" maxlength="1000" data-autogrow><?php echo e($field('bio')); ?></textarea>
+            <small class="char-count" data-count-for="bio"></small>
             <p class="form-hint">Up to 1000 characters. Plain text only.</p>
         </div>
 
-        <div class="row">
+        <div class="form-actions">
             <button type="submit" class="btn btn-primary">Save profile</button>
             <a class="btn btn-secondary" href="<?php echo e(url('profile.php')); ?>">Cancel</a>
         </div>

@@ -53,10 +53,10 @@ function show_error_page(int $status, string $message): void
     $active_nav = '';
     $error_message = $message;
     require __DIR__ . '/header.php';
-    echo '<section class="card narrow">';
+    echo '<section class="card narrow error-page">';
     echo '<h1>' . e($page_title) . '</h1>';
     echo '<p>' . e($error_message) . '</p>';
-    echo '<p><a class="btn btn-secondary" href="' . e(url('index.php')) . '">Back to the home page</a></p>';
+    echo '<p><a class="btn btn-primary" href="' . e(url('index.php')) . '">Back to the home page</a></p>';
     echo '</section>';
     require __DIR__ . '/footer.php';
     exit;
