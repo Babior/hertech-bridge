@@ -10,3 +10,5 @@ backups/
 *.zip
 .vscode/
 .idea/
+config/local.php
+hertech-uploads/
