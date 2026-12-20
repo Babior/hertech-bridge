@@ -1,0 +1,60 @@
+/* assets/css/impact.css: activity, record, surveys, impact and admin screens. Uses the tokens in app.css. */
+
+/* ---------- My activity ---------- */
+.impact-goal p { margin: 0 0 var(--space); }
+.impact-goal .meter { height: 10px; }
+.impact-item { display: flex; gap: calc(var(--space) * 2.5); margin-bottom: 0; padding: calc(var(--space) * 2) 0 calc(var(--space) * 2.5); }
+.impact-item > .impact-item-main { flex: 1; min-width: 0; }
+.impact-item:last-child { margin-bottom: calc(var(--space) * 4); }      /* room before the next heading */
+.impact-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space); }
+.impact-item h2, .impact-item h3 { font-size: 1.125rem; margin-bottom: 2px; }
+.impact-item h2 a, .impact-item h3 a { color: var(--color-ink); text-decoration: none; }
+.impact-item h2 a:hover, .impact-item h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-gold); }
+.impact-item form { margin: 0; }
+.impact-item-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); margin-top: calc(var(--space) * 1.5); }
+.impact-item-foot > form:first-child > .btn-ghost { margin-left: calc(var(--space) * -1.5); }    /* a lone text button lines up with the text */
+.impact-inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); margin: 0; }
+.impact-inline-form label { font-size: 0.875rem; font-weight: 600; }
+.impact-inline-form input[type="number"] { width: 110px; }
+.card h3 + p, .card h3 + form { margin-top: var(--space); }
+.card form + h3, .card p + h3 { margin-top: calc(var(--space) * 3); }
+
+/* ---------- Volunteer record (also printed) ---------- */
+.record-sheet { max-width: 800px; margin: 0 auto; padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.record-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--space) * 2); padding-bottom: calc(var(--space) * 3); margin-bottom: calc(var(--space) * 3); border-bottom: 1px solid var(--color-border); }
+.record-total { text-align: right; }
+.record-total strong { display: block; font-size: 2.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.record-note { margin-top: calc(var(--space) * 3); font-size: 0.8125rem; color: var(--color-muted); }
+
+/* ---------- Survey ---------- */
+.impact-survey { max-width: 640px; margin-left: auto; margin-right: auto; }
+.impact-question { margin: 0 0 calc(var(--space) * 3); padding: calc(var(--space) * 2) 0 0; border: 0; border-top: 1px solid var(--color-border); }
+/* A floated legend behaves like a normal heading inside the box, even over two lines */
+.impact-question legend { float: left; width: 100%; padding: 0; margin-bottom: calc(var(--space) * 1.5); font-size: 1.0625rem; font-weight: 700; }
+.impact-question legend + * { clear: left; }
+.impact-question label { display: flex; align-items: center; gap: calc(var(--space) * 1.5); min-height: 46px; margin-bottom: 6px; padding: 0 calc(var(--space) * 1.5); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; }
+.impact-question label:hover { background: var(--color-surface-2); }
+.impact-question label:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-soft); font-weight: 600; }
+.impact-question input { width: 20px; height: 20px; flex: none; accent-color: var(--color-primary); }
+
+/* ---------- Impact dashboard ---------- */
+.impact-totals { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.impact-bar-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px var(--space); margin-bottom: calc(var(--space) * 2.5); }
+.impact-bar-row > strong { font-size: 1.0625rem; }
+.impact-bar-row > .meter { grid-column: 1 / -1; height: 10px; }
+.impact-change { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 2); margin-bottom: calc(var(--space) * 1.5); border-radius: var(--radius-sm); background: var(--color-surface-2); }
+.impact-change strong { font-size: 2rem; font-weight: 700; color: var(--color-primary); line-height: 1.1; white-space: nowrap; }
+.impact-change p { flex: 1 1 8rem; margin: 0; }
+
+/* ---------- Tables (admin and audit) ---------- */
+.impact-table-wrap { overflow-x: auto; }
+.impact-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.impact-table th, .impact-table td { text-align: left; padding: calc(var(--space) * 1.25) calc(var(--space) * 1.5); border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.impact-table th { font-size: 0.8125rem; font-weight: 600; color: var(--color-muted); border-bottom-color: var(--color-border-strong); }
+.impact-table tbody tr:hover { background: var(--color-surface-2); }
+
+@media (max-width: 640px) {
+    .impact-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .record-sheet { padding: calc(var(--space) * 2); }
+    .record-total { text-align: left; }
+}

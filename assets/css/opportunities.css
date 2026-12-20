@@ -1,0 +1,89 @@
+/* assets/css/opportunities.css: organisations and volunteering. Uses the tokens in app.css. */
+
+/* ---------- Filters ---------- */
+.opp-filters { display: flex; flex-direction: column; gap: calc(var(--space) * 2); }
+.opp-filters .search-form .opp-filter { flex: 0 1 200px; }
+.opp-result-count { font-size: 0.875rem; color: var(--color-muted); margin: 0 0 var(--space); }
+
+/* ---------- Activity list ---------- */
+.opp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); column-gap: calc(var(--space) * 6); margin-bottom: calc(var(--space) * 4); }
+.opp-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4px 40px minmax(0, 1fr);
+    gap: calc(var(--space) * 2);
+    padding: calc(var(--space) * 2.5) 0;
+    border-top: 1px solid var(--color-border);
+}
+.opp-date { margin: 0; line-height: 1.2; }
+.opp-date-day { display: block; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.opp-date-month { display: block; font-size: 0.8125rem; color: var(--color-muted); }
+.opp-card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.opp-card p { margin: 0; }
+.opp-tags { gap: 4px calc(var(--space) * 2); }
+.opp-card h3 { margin: 0; font-size: 1.125rem; }
+.opp-card h3 a { color: var(--color-ink); text-decoration: none; }
+.opp-card h3 a::after { content: ""; position: absolute; inset: 0; }        /* the whole entry is clickable */
+.opp-card:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-gold); }
+.opp-meta { font-size: 0.875rem; color: var(--color-muted); }
+.opp-meta strong { color: var(--color-ink); font-weight: 600; }
+.opp-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space) calc(var(--space) * 2); margin-top: var(--space); font-size: 0.8125rem; color: var(--color-muted); }
+.opp-card-foot .meter { width: 160px; }
+.opp-mine { display: inline-flex; align-items: center; gap: var(--space); margin-left: auto; }
+
+/* ---------- One activity ---------- */
+.opp-hero { border-top: 0; padding-top: 0; }
+.opp-hero-art { margin-bottom: calc(var(--space) * 2); }
+.opp-hero-body h1 { margin-top: var(--space); }
+.opp-hero-body h2 { margin-top: calc(var(--space) * 3.5); }
+.opp-hero-body > :last-child { margin-bottom: 0; }
+.opp-facts { display: flex; flex-direction: column; margin: 0 0 calc(var(--space) * 2.5); }
+.opp-facts div { padding: calc(var(--space) * 1.25) 0; border-bottom: 1px solid var(--color-border); }
+.opp-facts div:first-child { padding-top: 0; }
+.opp-facts .icon { display: none; }
+.opp-facts dt { font-size: 0.8125rem; color: var(--color-muted); }
+.opp-facts dd { margin: 0; font-weight: 600; }
+.opp-apply form { margin: 0 0 var(--space); }
+.opp-apply .meter { margin: 6px 0 calc(var(--space) * 2); }
+.opp-apply .btn { width: 100%; }
+.opp-apply-state { display: flex; align-items: center; justify-content: space-between; gap: var(--space); margin-bottom: calc(var(--space) * 1.5); font-weight: 600; }
+.opp-safety { margin-top: calc(var(--space) * 3); padding: calc(var(--space) * 1.5) calc(var(--space) * 2); border-radius: var(--radius-sm); background: var(--color-surface-2); font-size: 0.875rem; color: var(--color-muted); }
+.opp-safety .icon { display: none; }
+.opp-safety p { margin: 0; }
+.opp-tools .row form { margin: 0; }
+
+/* ---------- Organisations ---------- */
+.org-card { position: relative; margin: 0; }
+.org-card-body { padding: 0; }
+.org-card .avatar { width: 48px; height: 48px; }
+.opp-org-name { margin: calc(var(--space) * 1.5) 0 2px; font-size: 1.0625rem; }
+.opp-org-name a { color: var(--color-ink); text-decoration: none; }
+.opp-org-name a::after { content: ""; position: absolute; inset: 0; }
+.org-card:hover .opp-org-name a { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-gold); }
+.org-card-figures { display: flex; gap: calc(var(--space) * 2); margin-top: calc(var(--space) * 1.5); font-size: 0.875rem; color: var(--color-muted); }
+
+.org-header, .profile-card { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--color-border); padding-bottom: calc(var(--space) * 3); }
+.org-head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2.5); }
+.org-head-text { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.org-head-text h1 { margin-bottom: 4px; }
+.org-head-text p { margin: 0; }
+.org-head-actions { display: flex; flex-wrap: wrap; gap: var(--space); }
+.org-head-actions form { margin: 0; }
+.org-note { margin: calc(var(--space) * 2) 0 0; }
+.figure-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--space) * 2); margin: 0; }
+.figure-list div { border-top: 1px solid var(--color-border); padding-top: 6px; }
+.figure-list dt { font-size: 0.8125rem; color: var(--color-muted); }
+.figure-list dd { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+/* ---------- Status colours ---------- */
+.opp-status-pending, .opp-status-draft, .opp-status-submitted { color: var(--color-warning-text); }
+.opp-status-accepted, .opp-status-attended, .opp-status-verified, .opp-status-open, .opp-status-active, .opp-status-completed { color: var(--color-success); }
+.opp-status-rejected, .opp-status-cancelled, .opp-status-suspended, .opp-status-no_show { color: var(--color-danger); }
+.opp-status-closed, .opp-status-withdrawn { color: var(--color-muted); }
+
+@media (max-width: 640px) {
+    .opp-card { grid-template-columns: 4px 34px minmax(0, 1fr); gap: calc(var(--space) * 1.5); }
+    .opp-date-day { font-size: 1.25rem; }
+    .opp-mine { flex-wrap: wrap; gap: 4px var(--space); margin-left: 0; }
+    .opp-mine .badge { white-space: normal; }
+}

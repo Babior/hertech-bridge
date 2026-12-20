@@ -4,97 +4,139 @@
  * so nothing clashes with other modules. No external fonts or CDNs.
  */
 
-/* ---------- Layout: 3 columns desktop (240 / flexible / 260) ---------- */
-.feed-layout {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 260px;
-    gap: calc(var(--space) * 3);
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: calc(var(--space) * 2);
-    align-items: start;
-}
-.feed-layout--single {
-    grid-template-columns: minmax(0, 720px);
-    justify-content: center;
-}
-.feed-main { display: flex; flex-direction: column; gap: calc(var(--space) * 2); min-width: 0; }
-.feed-side { display: flex; flex-direction: column; gap: calc(var(--space) * 2); position: sticky; top: calc(var(--space) * 2); }
-.feed-title { margin: 0; }
+.feed-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 270px; gap: calc(var(--space) * 5); align-items: start; }
+.feed-layout--single { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.feed-main { display: flex; flex-direction: column; gap: calc(var(--space) * 3); min-width: 0; }
+.feed-main > * { margin-bottom: 0; }
+.feed-side { display: flex; flex-direction: column; gap: calc(var(--space) * 4); min-width: 0; }
+.feed-side > * { margin-bottom: 0; }
+.feed-greeting { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space); }
+.feed-greeting h1 { margin: 0; font-size: 1.5rem; }
+.feed-greeting p { margin: 0; color: var(--color-muted); }
 
-/* ---------- Posts ---------- */
-.feed-post-head { display: flex; gap: calc(var(--space) * 1.5); align-items: center; margin-bottom: var(--space); }
-.feed-avatar {
-    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--color-primary); color: #fff; font-weight: 700; font-size: 14px;
-}
-.feed-avatar--large { width: 64px; height: 64px; font-size: 20px; }
-.feed-meta { color: var(--color-muted); font-size: 14px; }
-.feed-body { white-space: normal; overflow-wrap: anywhere; color: var(--color-ink); }
-.feed-image { display: block; max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--color-border); margin: var(--space) 0; }
-.feed-image--thumb { max-width: 320px; }
-.feed-actions { display: flex; flex-wrap: wrap; gap: var(--space); align-items: center; margin-top: var(--space); }
-.feed-actions form { margin: 0; }
-.feed-owner-tools { display: flex; flex-wrap: wrap; gap: var(--space); align-items: flex-start; margin-top: calc(var(--space) * 2); }
-.feed-danger { color: var(--color-danger); border-color: var(--color-danger); }
+/* ---------- Profile card ---------- */
+.feed-profile { border-top: 0; padding-top: 0; }
+.feed-profile-name { font-size: 1.0625rem; margin: calc(var(--space) * 1.5) 0 2px; }
+.feed-profile-name a { color: var(--color-ink); text-decoration: none; }
+.feed-meta { color: var(--color-muted); font-size: 0.8125rem; }
+.feed-mod-item .feed-meta { white-space: nowrap; }
+.feed-figures { display: grid; grid-template-columns: repeat(3, 1fr); margin: calc(var(--space) * 2) 0; padding: calc(var(--space) * 1.5) 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.feed-figures div { min-width: 0; }
+.feed-figures strong { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.feed-figures span { font-size: 0.75rem; color: var(--color-muted); }
+.feed-goal { text-align: left; font-size: 0.8125rem; color: var(--color-muted); }
+.feed-goal .meter { margin-bottom: 6px; }
+.feed-links { list-style: none; margin: calc(var(--space) * 1.5) 0 0; padding: 0; }
+.feed-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; text-decoration: none; color: var(--color-ink); }
+.feed-links a:hover { text-decoration: underline; }
+.feed-links .icon { display: none; }
 
 /* ---------- Composer ---------- */
-.feed-composer h2, .feed-comments h2, .feed-review-list h2 { font-size: 18px; margin-top: 0; }
-.feed-composer textarea, .feed-comments textarea, .feed-edit textarea, .feed-report textarea { width: 100%; box-sizing: border-box; }
-.feed-composer-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
+.feed-composer { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); padding: calc(var(--space) * 2); }
+.feed-composer h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.feed-composer-top { display: flex; gap: calc(var(--space) * 1.5); }
+.feed-composer-top textarea { flex: 1; min-width: 0; width: 100%; min-height: 52px; background: var(--color-surface-2); border-color: transparent; }
+.feed-composer-options { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); margin-top: calc(var(--space) * 1.5); padding-left: 56px; }
+.feed-composer-options select { flex: 1 1 130px; min-width: 0; max-width: 220px; min-height: 44px; font-size: 0.875rem; padding: 4px 6px; }
+.feed-composer-options .btn { margin-left: auto; }
+.feed-file { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 calc(var(--space) * 1.5); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.feed-file:hover { background: var(--color-surface-2); }
+.feed-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.feed-file:focus-within { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.feed-preview { display: none; margin: calc(var(--space) * 1.5) 0 0 56px; max-width: 220px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.feed-preview.is-shown { display: block; }
+.feed-composer-note { margin: var(--space) 0 0 56px; }
 
-/* ---------- Status badges ---------- */
-.feed-badge--pending   { background: #FEF0C7; color: #7A2E0E; }
-.feed-badge--published { background: #D1FADF; color: #054F31; }
-.feed-badge--rejected  { background: #F2F4F7; color: var(--color-ink); }
-.feed-badge--removed   { background: #FEE4E2; color: var(--color-danger); }
+/* ---------- Posts ---------- */
+.feed-post { margin: 0; padding-top: calc(var(--space) * 2.5); }
+.feed-post-head { display: flex; gap: calc(var(--space) * 1.5); align-items: center; margin-bottom: calc(var(--space) * 1.5); }
+.feed-post-who { flex: 1; min-width: 0; line-height: 1.4; }
+.feed-post-who a { font-weight: 600; text-decoration: none; color: var(--color-ink); }
+.feed-post-who a:hover { text-decoration: underline; }
+.feed-post-who .feed-org { color: var(--color-muted); font-weight: 400; }
+.feed-body { overflow-wrap: anywhere; }
+.feed-image { display: block; width: 100%; max-height: 340px; object-fit: cover; margin: calc(var(--space) * 1.5) 0; border-radius: var(--radius); }
+.feed-image--thumb { max-width: 320px; }
+[data-theme="dark"] .feed-image { filter: brightness(0.8); }
+.feed-actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: var(--space); }
+.feed-actions form { margin: 0; }
+.feed-actions .btn[aria-pressed="true"] { color: var(--color-accent-text); }
+.feed-actions .btn[aria-pressed="true"] .icon { fill: currentColor; }
+.feed-post-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space); margin-top: var(--space); }
+.feed-post-foot .feed-actions { margin: 0; }
+.feed-owner-tools { display: flex; flex-wrap: wrap; gap: var(--space); align-items: flex-start; margin-top: calc(var(--space) * 2); }
+.feed-owner-tools form { margin: 0; }
+.feed-danger { color: var(--color-danger); }
 
-/* ---------- Report / edit disclosures ---------- */
-.feed-report, .feed-edit { margin-top: var(--space); }
+/* ---------- Report and edit disclosures ---------- */
 .feed-report summary, .feed-edit summary {
-    cursor: pointer; color: var(--color-muted); font-size: 14px;
-    min-height: 44px; display: inline-flex; align-items: center;
+    cursor: pointer; list-style: none; color: var(--color-muted); font-size: 0.8125rem; font-weight: 600;
+    min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--space); border-radius: var(--radius-sm);
 }
-.feed-report summary:focus-visible, .feed-edit summary:focus-visible {
-    outline: 3px solid var(--color-primary); outline-offset: 2px;
-}
+.feed-report summary::-webkit-details-marker, .feed-edit summary::-webkit-details-marker { display: none; }
+.feed-report summary:hover, .feed-edit summary:hover { background: var(--color-surface-2); color: var(--color-ink); }
+.feed-report[open], .feed-edit[open] { flex-basis: 100%; }
+.feed-report form, .feed-edit form { margin-top: var(--space); padding: calc(var(--space) * 2); border-radius: var(--radius-sm); background: var(--color-surface-2); }
 
 /* ---------- Comments ---------- */
 .feed-comment-list { list-style: none; padding: 0; margin: calc(var(--space) * 2) 0 0; }
-.feed-comment { border-top: 1px solid var(--color-border); padding: calc(var(--space) * 1.5) 0; }
-.feed-comment p { margin: calc(var(--space) / 2) 0; overflow-wrap: anywhere; }
+.feed-comment { display: flex; gap: calc(var(--space) * 1.5); padding: calc(var(--space) * 1.5) 0; border-top: 1px solid var(--color-border); }
+.feed-comment > div { flex: 1; min-width: 0; }
+.feed-comment p { margin: 4px 0; overflow-wrap: anywhere; }
 
-/* ---------- Sidebars ---------- */
-.feed-profile { text-align: center; }
-.feed-profile-name { font-size: 18px; margin: var(--space) 0 0; }
-.feed-opps-list { list-style: none; padding: 0; margin: 0 0 var(--space); }
-.feed-opps-list li { padding: var(--space) 0; border-bottom: 1px solid var(--color-border); }
-.feed-impact h2, .feed-opps h2 { font-size: 18px; margin-top: 0; }
+/* ---------- Side cards ---------- */
+.feed-list { list-style: none; padding: 0; margin: 0; }
+.feed-list li { display: flex; gap: calc(var(--space) * 1.5); align-items: flex-start; padding: calc(var(--space) * 1.25) 0; border-top: 1px solid var(--color-border); }
+.feed-list li:first-child { border-top: 0; padding-top: 0; }
+.feed-list li:last-child { padding-bottom: 0; }
+.feed-list a { font-weight: 600; font-size: 0.875rem; text-decoration: none; color: var(--color-ink); }
+.feed-list a:hover { color: var(--color-primary); text-decoration: underline; }
+.feed-date { display: flex; flex: none; flex-direction: column; align-items: flex-start; width: 36px; line-height: 1.2; }
+.feed-date strong { font-size: 1.125rem; font-weight: 700; }
+.feed-date span { font-size: 0.75rem; color: var(--color-muted); }
+.feed-todo { border-top-color: var(--color-accent); }
+.feed-todo p { margin-bottom: var(--space); font-size: 0.875rem; }
+.feed-tip { border-top: 0; border-radius: var(--radius-sm); padding: calc(var(--space) * 1.5) calc(var(--space) * 2); font-size: 0.875rem; color: var(--color-muted); background: var(--color-surface-2); }
+.feed-tip .icon { display: none; }
+.feed-tip p { margin: 0; }
 .feed-review-list ul { list-style: none; padding: 0; margin: 0; }
-.feed-review-list li { padding: calc(var(--space) / 2) 0; }
-.feed-empty { text-align: center; color: var(--color-muted); }
-.feed-preview-note { border-left: 4px solid var(--color-accent); }
+.feed-review-list li { padding: 4px 0; }
+.feed-preview-note { border-top-color: var(--color-gold); }
+
+/* ---------- Status badges ---------- */
+.feed-badge--pending   { color: var(--color-warning-text); }
+.feed-badge--published { color: var(--color-success); }
+.feed-badge--rejected  { color: var(--color-muted); }
+.feed-badge--removed   { color: var(--color-danger); }
 
 /* ---------- Moderation ---------- */
 .feed-mod-item { border-top: 1px solid var(--color-border); padding: calc(var(--space) * 2) 0; }
+.feed-mod-item:first-of-type { border-top: 0; padding-top: 0; }
 .feed-table-wrap { overflow-x: auto; }
-.feed-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.feed-table th, .feed-table td { text-align: left; vertical-align: top; padding: var(--space); border-bottom: 1px solid var(--color-border); }
-.feed-table .feed-actions { flex-direction: column; align-items: stretch; }
+.feed-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.feed-table th, .feed-table td { text-align: left; vertical-align: top; padding: calc(var(--space) * 1.5) var(--space); border-bottom: 1px solid var(--color-border); }
+.feed-table th { font-size: 0.8125rem; font-weight: 600; color: var(--color-muted); border-bottom-color: var(--color-border-strong); }
+.feed-table .feed-actions { flex-direction: column; align-items: stretch; margin: 0; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .feed-layout { grid-template-columns: 220px minmax(0, 1fr); }
+    .feed-layout--single { grid-template-columns: minmax(0, 720px); }
+    .feed-side--right { grid-column: 2; }
+}
 @media (max-width: 900px) {
     .feed-layout { grid-template-columns: minmax(0, 1fr); }
-    .feed-side { position: static; }
-    .feed-side--left { order: 1; }
-    .feed-main { order: 2; }
-    .feed-side--right { order: 3; }
+    .feed-side--right { grid-column: auto; }
+    .feed-side--left { order: 3; }
+    .feed-main { order: 1; }
+    .feed-side--right { order: 2; }
 }
 @media (max-width: 640px) {
-    .feed-layout { padding: var(--space); }
-    .feed-side--left { display: none; }          /* profile is in the bottom nav on mobile */
-    .feed-composer-row { grid-template-columns: 1fr; }
-    .feed-actions .btn, .feed-composer .btn { width: 100%; }
-    .feed-image--thumb { max-width: 100%; }
+    .feed-side--left { display: none; }          /* the profile is in the bottom bar on phones */
+    .feed-composer-options, .feed-composer-note { padding-left: 0; margin-left: 0; }
+    .feed-composer-options select { flex: 1 1 100%; max-width: none; }
+    .feed-preview { margin-left: 0; }
+    .feed-composer-top .avatar { display: none; }
 }
+
+.feed-moderation { grid-template-columns: minmax(0, 1000px); }

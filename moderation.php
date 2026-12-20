@@ -48,7 +48,10 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="feed-layout feed-layout--single feed-moderation">
 <section class="feed-main">
-    <h1>Moderation queue</h1>
+    <div>
+        <h1>Moderation queue</h1>
+        <p class="muted">Posts waiting for review and reports from members. Reporters are never named.</p>
+    </div>
 
     <!-- ================= Pending posts ================= -->
     <section class="card" aria-labelledby="pending-heading">
@@ -65,7 +68,7 @@ require __DIR__ . '/includes/header.php';
                         <span class="badge"><?= e($item['organization_status']) ?></span>
                     <?php endif; ?>
                     <?php if ($item['author_status'] !== 'active'): ?><span class="badge feed-badge--removed">author suspended</span><?php endif; ?>
-                    <span class="badge"><?= e($item['audience']) ?></span>
+                    <span class="badge"><?= $item['audience'] === 'youth_safe' ? 'Youth-safe' : 'Adult members' ?></span>
                     <span class="feed-meta"><?= e(community_format_date($item['created_at'])) ?></span>
                 </p>
                 <p class="feed-body"><?= nl2br(e($item['body'])) ?></p>
@@ -78,7 +81,7 @@ require __DIR__ . '/includes/header.php';
                             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                             <input type="hidden" name="post_id" value="<?= e((string) $pid) ?>">
                             <input type="hidden" name="decision" value="<?= e($decision) ?>">
-                            <button type="submit" class="btn <?= $decision === 'approve' ? 'btn-primary' : 'btn-secondary' ?>"><?= e($label) ?> post <?= e((string) $pid) ?></button>
+                            <button type="submit" class="btn <?= $decision === 'approve' ? 'btn-primary' : 'btn-secondary' ?>"><?= e($label) ?><span class="visually-hidden"> post <?= e((string) $pid) ?></span></button>
                         </form>
                     <?php endforeach; ?>
                 </div>
@@ -91,7 +94,7 @@ require __DIR__ . '/includes/header.php';
         <h2 id="reports-heading">Open and escalated reports (<?= e((string) count($reports)) ?>)</h2>
         <?php if (!$reports): ?>
             <p class="feed-meta">No reports to review.</p>
-        <?php endif; ?>
+        <?php else: ?>
         <div class="feed-table-wrap">
         <table class="feed-table">
             <thead>
@@ -150,6 +153,7 @@ require __DIR__ . '/includes/header.php';
             </tbody>
         </table>
         </div>
+        <?php endif; ?>
     </section>
 </section>
 </div>

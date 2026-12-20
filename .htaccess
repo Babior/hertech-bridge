@@ -1,0 +1,8 @@
+# Apache: no folder listings, and no downloading of notes, SQL or hidden files
+Options -Indexes
+<FilesMatch "(^\.|\.(md|sql|log)$|^router\.php$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+RedirectMatch 404 /\.git

@@ -51,12 +51,7 @@ const COMMUNITY_HIDDEN_USERS_CTE = '
 /** Stop the request with an HTTP error (403, 404, 405 ...). */
 function community_abort(int $status, string $message): never
 {
-    http_response_code($status);
-    header('Content-Type: text/html; charset=UTF-8');
-    echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>'
-        . e((string) $status) . '</title></head><body><main style="font-family:system-ui,Arial,sans-serif;padding:32px">'
-        . '<h1>' . e((string) $status) . '</h1><p>' . e($message) . '</p>'
-        . '<p><a href="' . e(url('feed.php')) . '">Back to feed</a></p></main></body></html>';
+    show_error_page($status, $message);   // shared styled page, it also stops the script
     exit;
 }
 
