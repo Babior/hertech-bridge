@@ -46,15 +46,28 @@ require __DIR__ . '/includes/header.php';
 
     <aside aria-label="Goals and team">
         <section class="card" aria-labelledby="colour-heading">
-            <h2 id="colour-heading">Our mark, our colours, our goals</h2>
+            <h2 id="colour-heading">Our mark and colours</h2>
             <div class="about-mark"><?php echo brand_mark(); ?></div>
             <p class="small-text">The mark is an arch woven through two posts. It reads as an H and as a bridge.</p>
             <p class="small-text">Gold, green and red, and the woven deck of the bridge in our drawing, nod to Ghana's strip-woven cloth, where many narrow strips are sewn into one piece.</p>
-            <p class="small-text">We support Sustainable Development Goals 5 (gender equality) and 17 (partnerships for the goals).</p>
-            <div class="row">
-                <span class="badge badge-accent">Goal 5</span>
-                <span class="badge">Goal 17</span>
-            </div>
+        </section>
+
+        <section class="card" aria-labelledby="goals-heading">
+            <h2 id="goals-heading">The goals we support</h2>
+            <p class="small-text">HerTech Bridge supports two of the United Nations Sustainable Development Goals, with one target under each.</p>
+            <ul class="goal-list">
+                <li>
+                    <span class="badge badge-accent">Goal 5</span>
+                    <strong>Gender equality, target 5.5</strong>
+                    <span class="muted small-text">Women take a full part, with equal chances to lead, in political, economic and public life. Our volunteers show girls where technology can take them.</span>
+                </li>
+                <li>
+                    <span class="badge">Goal 17</span>
+                    <strong>Partnerships for the goals, target 17.17</strong>
+                    <span class="muted small-text">Effective partnerships between public bodies, businesses and civil society groups. We connect volunteers with schools and community groups.</span>
+                </li>
+            </ul>
+            <p class="small-text"><strong>Who it serves:</strong> girls in school STEM clubs, the volunteers who mentor them, and the schools and groups that run the activities.</p>
         </section>
 
         <section class="card" aria-labelledby="team-heading">
